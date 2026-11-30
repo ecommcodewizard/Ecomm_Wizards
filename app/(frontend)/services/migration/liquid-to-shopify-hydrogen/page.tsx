@@ -42,7 +42,8 @@ export const metadata: Metadata = {
   },
 };
 
-const TEST_DRIVE_URL = "/free-shopify-store-audit";
+// The test drive is arranged on a call; it used to open the CRO audit form.
+const TEST_DRIVE_URL = "/book-shopify-consultation?intent=migration-test-drive";
 const CALL_URL = "/book-shopify-consultation";
 
 const GRADIENT_TEXT = {
