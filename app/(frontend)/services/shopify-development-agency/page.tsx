@@ -204,34 +204,50 @@ const SDA_PAINS = [
 const SDA_ITEMS = [
   {
     title: "Custom Shopify Theme Development",
+    href: "/services/shopify-theme-development",
+    linkLabel: "Shopify theme development",
     body: "Every page of your store designed and built from scratch to your brand guidelines. Custom Liquid components, section schema, metafield architecture, and mobile-first build. This is what custom Shopify development actually means: no template constraints, no workaround CSS, no design decisions inherited from a theme vendor. Your store will not look like any other store.",
   },
   {
     title: "Shopify Plus Development",
+    href: "/services/shopify-plus-development",
+    linkLabel: "Shopify Plus development",
     body: "Shopify Plus gives you checkout extensibility, Shopify Functions, multi-store management via the Organization Admin, and automation through Shopify Flow. As a Shopify Plus development agency, we build on every Plus-exclusive feature: custom checkout UI extensions, B2B wholesale channels, Markets for multi-currency and multi-region, and Launchpad for campaign automation. The right build for stores doing serious volume.",
   },
   {
     title: "Shopify Store Migration & Replatforming",
+    href: "/services/migration",
+    linkLabel: "Shopify migration",
     body: "Migrate from WooCommerce, Magento, BigCommerce, Salesforce Commerce Cloud, or any custom platform to Shopify. Full product, customer, and order history migration. 301 redirect mapping for every URL. SEO preservation is treated as the primary goal throughout the project, not an afterthought. Zero downtime cut-over. We have migrated stores with 500,000+ SKUs and retained 95%+ of organic search rankings through the transition.",
   },
   {
     title: "Custom App & Feature Development",
+    href: "/services/shopify-app-development",
+    linkLabel: "Custom Shopify app development",
     body: "Custom Shopify apps, private apps, and Shopify Functions-powered features built to your exact specification. Product configurators, bundle builders, loyalty mechanics, subscription flows, B2B quote tools, and custom admin panels. If it can be built on Shopify, we can build it. If it cannot, we use Shopify's API and webhooks to make it happen.",
   },
   {
     title: "Shopify 2.0 Upgrade & Modernization",
+    href: "/services/shopify-2-0-development",
+    linkLabel: "Shopify 2.0 development",
     body: "Upgrade from legacy Shopify themes to Online Store 2.0 architecture. Sections everywhere, app blocks, metafield-driven content, and JSON templates that give your team full editorial control without developer involvement. We migrate existing content, rebuild custom sections as native 2.0 blocks, and preserve every customization during the transition.",
   },
   {
     title: "B2B & Wholesale Store Development",
+    href: "/services/shopify-b2b-store-setup",
+    linkLabel: "Shopify B2B store setup",
     body: "Dedicated B2B storefronts on Shopify Plus with trade-only pricing, company account management, net payment terms, purchase order checkout, and rep portal access. Custom wholesale catalogs, tiered pricing by account tier, and quantity break pricing. Built on Shopify's native B2B features or custom middleware depending on your complexity.",
   },
   {
     title: "Headless Shopify Development",
+    href: "/services/headless-shopify-agency",
+    linkLabel: "Headless Shopify development",
     body: "Decouple your Shopify storefront from the Liquid layer using Next.js or Shopify Hydrogen. Full creative freedom over the frontend while keeping Shopify as your commerce engine. Server-side rendering, sub-100ms TTFB, and complete control over the user experience. This is advanced Shopify web development for brands where performance and design precision are non-negotiable.",
   },
   {
     title: "Performance & Speed Optimization",
+    href: "/services/shopify-speed-optimization",
+    linkLabel: "Shopify speed optimization",
     body: "LCP under 2.5 seconds, CLS zero, INP under 200ms. We audit, diagnose, and fix Core Web Vitals failures: image optimization, lazy loading, script deferral, app script consolidation, CDN configuration, and Liquid render performance. Speed audits delivered as a written report with prioritized fixes. Most stores see measurable Core Web Vitals improvement within two weeks.",
   },
 ];
@@ -443,7 +459,7 @@ export default function Page() {
               </span>
             </h1>
             <p className="std-hero-p mt-6" style={{ color: "#ffffff", fontSize: 16, lineHeight: "28px", maxWidth: 580, marginTop: 24 }}>
-              Your store is the most important sales channel your business has. We build it right. <Link href="/services/shopify-theme-development" style={{ color: "#61ce70", textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 600 }}>Custom Shopify theme development</Link>, Shopify Plus builds, <Link href="/services/migration" style={{ color: "#61ce70", textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 600 }}>platform migrations</Link>, and every piece of Shopify web development your business actually needs. We have delivered 150+ stores, all on a fixed price, with a go-live date confirmed before we write a single line of code.
+              Your store is the most important sales channel your business has. We build it right. <Link href="/services/shopify-theme-development" style={{ color: "#61ce70", textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 600 }}>Custom Shopify theme development</Link>, <Link href="/services/shopify-plus-development" style={{ color: "#61ce70", textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 600 }}>Shopify Plus builds</Link>, <Link href="/services/migration" style={{ color: "#61ce70", textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 600 }}>platform migrations</Link>, and every piece of Shopify web development your business actually needs. We have delivered 150+ stores, all on a fixed price, with a go-live date confirmed before we write a single line of code.
             </p>
 
             <div className="std-hero-stats">

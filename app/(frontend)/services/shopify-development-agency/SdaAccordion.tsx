@@ -1,7 +1,11 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 
-type AccItem = { title: string; body: string };
+// href is optional: the development hub links each service to its own page; the
+// geo ServicePageTemplate passes items without href and renders exactly as before.
+// Closed panels stay in the DOM, so the links are crawlable either way.
+type AccItem = { title: string; body: string; href?: string; linkLabel?: string };
 
 export default function SdaAccordion({ items }: { items: AccItem[] }) {
   const [openIndex, setOpenIndex] = useState(0);
@@ -55,6 +59,13 @@ export default function SdaAccordion({ items }: { items: AccItem[] }) {
                 <p style={{ margin: "0 0 20px", fontFamily: "'Poppins', sans-serif", fontSize: 16, color: "#334155", lineHeight: "28px" }}>
                   {s.body}
                 </p>
+                {s.href ? (
+                  <p style={{ margin: "-8px 0 20px", fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}>
+                    <Link href={s.href} style={{ color: "#1f7a2e", textDecoration: "underline", textUnderlineOffset: 3 }}>
+                      {s.linkLabel ?? s.title}
+                    </Link>
+                  </p>
+                ) : null}
               </div>
             </div>
           </div>
