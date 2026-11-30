@@ -8,6 +8,7 @@ import CaseStudySlider, { type CaseStudySlide } from "@/components/sections/Case
 import ServiceSchema from "@/components/seo/ServiceSchema";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import RelatedServices from "@/components/sections/RelatedServices";
+import AgencyScorecard from "@/components/sections/AgencyScorecard";
 import LazyAutoplayVideo from "@/components/ui/LazyAutoplayVideo";
 import { lightVideoFor, videoPosterFor } from "@/lib/case-study-videos";
 
@@ -704,6 +705,100 @@ export default function Page() {
           @media (max-width: 540px) { .spd-cs-grid { grid-template-columns: 1fr; } .spd-cs-card-4th { display: none !important; } }
         ` }} />
       </section>
+
+      {/* ── 11b. How to judge a Plus agency (merged from /insights/shopify-plus-development-agency, 301'd here) ── */}
+      <AgencyScorecard
+        id="how-to-choose"
+        ariaLabel="How to choose a Shopify Plus development agency"
+        label="Before you hire anyone"
+        heading="How to Judge a Shopify Plus Agency, Including Us"
+        intro={<p>Score every agency you talk to from 1 to 5 on these seven points. A total of 28 or more out of 35 is a strong fit; under 21, keep looking. Our own answer sits under each point so you can test it on the call.</p>}
+        points={[
+          {
+            point: "Plus-specific technical skill",
+            ask: "“How did you rebuild checkout logic after Shopify Scripts ended?”",
+            redFlag: "They still pitch Shopify Scripts or checkout.liquid as options.",
+            ours: <>We build checkout extensions, Shopify Functions, Flow automations and <Link href="/services/headless-shopify-agency">headless Hydrogen storefronts</Link>.</>,
+          },
+          {
+            point: "Integration depth",
+            ask: "“What happens when an order fails to sync at 2 a.m.?”",
+            redFlag: "“The connector handles that.”",
+            ours: <>We connect Shopify Plus to NetSuite, SAP, HubSpot, Salesforce, Brightpearl and custom 3PL systems. See our <Link href="/services/erp-connections-to-shopify">ERP integration work</Link>.</>,
+          },
+          {
+            point: "Migration track record",
+            ask: "“How many migrations from my platform have you done?”",
+            redFlag: "No redirect plan until launch week.",
+            ours: <>We migrate from Magento, WooCommerce, BigCommerce, Salesforce, PrestaShop and Amazon, plus Liquid to Hydrogen. <Link href="/services/migration">How our migrations run</Link>.</>,
+          },
+          {
+            point: "Conversion and design approach",
+            ask: "“Show me a test you ran and what changed.”",
+            redFlag: "Screenshots of pretty pages, never results.",
+            ours: <><Link href="/services/shopify-cro-agency">CRO</Link>, <Link href="/services/a-b-testing">A/B testing</Link> and <Link href="/services/shopify-speed-optimization">speed work</Link> sit in the same team as development.</>,
+          },
+          {
+            point: "Proof",
+            ask: "“Can I speak with two clients from the last year?”",
+            redFlag: "Big-brand logos with no case studies behind them.",
+            ours: <>Case studies with before-and-after numbers: <Link href="/case-studies/everlast-shopify-plus-sports-redesign">Everlast</Link>, <Link href="/case-studies/dryrobe-shopify-plus-redesign">Dryrobe</Link>, <Link href="/case-studies/wild-shopify-plus-subscriptions">Wild</Link> and <Link href="/case-studies/henchman-shopify-plus-b2b">Henchman</Link>.</>,
+          },
+          {
+            point: "Peak-season readiness",
+            ask: "“Who do I call if checkout breaks on Black Friday?”",
+            redFlag: "No named contact for peak weekends.",
+            ours: "Every Plus project goes through QA and load testing before launch.",
+          },
+          {
+            point: "Support, ownership and contract terms",
+            ask: "“If we part ways, what do we take with us?”",
+            redFlag: "Custom apps hosted on the agency’s account with no handover terms.",
+            ours: <>A fixed timeline and fixed price before any code is written, and a 90-day post-launch window on every Plus project. After that, <Link href="/services/shopify-maintenance-and-support">maintenance and support</Link> is optional.</>,
+          },
+        ]}
+        ctaText="Book a call and bring the scorecard"
+        ctaHref="/book-shopify-consultation?intent=plus-scorecard"
+      >
+        <div className="asc-sub">
+          <h3>Do you need a Plus specialist at all?</h3>
+          <p>Not always. Answer these five questions:</p>
+          <ul>
+            <li>Do you need to change the checkout beyond the Thank you page?</li>
+            <li>Are you writing custom discount or shipping rules?</li>
+            <li>Do you run, or plan to run, more than one store?</li>
+            <li>Do wholesale buyers need their own catalogs and price lists?</li>
+            <li>Does your ERP sync fall behind on busy days?</li>
+          </ul>
+          <p>If every answer is no, a strong standard Shopify agency is enough and costs less. That is what our <Link href="/services/shopify-development-agency">Shopify development</Link> team does.</p>
+        </div>
+
+        <div className="asc-sub">
+          <h3>Which engagement model fits your stage</h3>
+          <div className="asc-table-wrap">
+            <table className="asc-table">
+              <thead><tr><th>Model</th><th>When it works</th><th>When it fails</th></tr></thead>
+              <tbody>
+                <tr><td>Fixed project</td><td>A clear scope, like a build or migration</td><td>The scope keeps changing mid-project</td></tr>
+                <tr><td>Monthly retainer</td><td>Steady ongoing work and improvements</td><td>Hours go unused month after month</td></tr>
+                <tr><td>Bulk hours</td><td>Uneven work, like a busy Q4 and a quiet Q1</td><td>You need a full team every week</td></tr>
+                <tr><td>Dedicated team</td><td>A big, constant roadmap</td><td>The work dries up but the cost doesn’t</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style={{ marginTop: 12 }}>Start with a fixed project for the build or migration. After launch, move to a retainer or bulk hours depending on how steady your roadmap is.</p>
+        </div>
+
+        <div className="asc-sub">
+          <h3>What your first 90 days should look like</h3>
+          <ul>
+            <li><strong>Days 1–30:</strong> discovery, a technical audit and access setup. By day 30 you share one roadmap with clear priorities.</li>
+            <li><strong>Days 31–60:</strong> first builds ship to a staging store, QA is in place, and you get weekly check-ins.</li>
+            <li><strong>Days 61–90:</strong> launch or first release, measured against your baseline, with the next sprint planned.</li>
+          </ul>
+          <p>Warning signs: updates only when you chase them, “small” changes that keep taking two weeks, and no numbers after launch.</p>
+        </div>
+      </AgencyScorecard>
 
       {/* ── 12. FAQ ── */}
       <section
