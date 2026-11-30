@@ -11,7 +11,7 @@ function fmtWhen(v: string | null): string {
   const t = new Date(v);
   return isNaN(t.getTime())
     ? String(v)
-    : t.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+    : `${t.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" })} PKT`;
 }
 
 type Attr = { page?: string; intent?: string; landing_page?: string; referrer?: string; utm_source?: string; utm_medium?: string; gclid?: string };

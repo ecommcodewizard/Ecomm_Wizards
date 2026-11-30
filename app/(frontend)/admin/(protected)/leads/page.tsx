@@ -8,7 +8,7 @@ export const revalidate = 0;
 
 function fmtDateTime(d: string): string {
   const t = new Date(d);
-  return isNaN(t.getTime()) ? String(d) : t.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+  return isNaN(t.getTime()) ? String(d) : `${t.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" })} PKT`;
 }
 
 function fmtDay(iso: string): string {
