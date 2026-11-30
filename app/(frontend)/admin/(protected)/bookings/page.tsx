@@ -14,7 +14,7 @@ function fmtWhen(v: string | null): string {
     : t.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
 }
 
-type Attr = { page?: string; landing_page?: string; referrer?: string; utm_source?: string; utm_medium?: string; gclid?: string };
+type Attr = { page?: string; intent?: string; landing_page?: string; referrer?: string; utm_source?: string; utm_medium?: string; gclid?: string };
 
 // Where the booker came from, as captured by lib/cal.ts into the booking's raw
 // JSON (bookings made before that existed have none). mysql2 may hand the JSON
@@ -56,6 +56,7 @@ function SourceCell({ raw }: { raw: unknown }) {
       <div style={{ fontWeight: 600, color: "#0f172a" }}>{channelOf(a)}</div>
       {a.landing_page ? <div className="ewa-muted">Landed: {a.landing_page}</div> : null}
       {a.page && a.page !== a.landing_page ? <div className="ewa-muted">Booked on: {a.page}</div> : null}
+      {a.intent ? <div className="ewa-muted">Button: {a.intent}</div> : null}
     </div>
   );
 }

@@ -7,6 +7,7 @@
 
 export type Attribution = {
   page?: string; // page the action happened on
+  intent?: string; // ?intent= tag on that page, set by the button that led there (e.g. migration-test-drive)
   landing_page?: string; // first page of the first visit
   referrer?: string;
   utm_source?: string;
@@ -58,12 +59,17 @@ export function getAttribution(): Attribution {
     ft = {};
   }
   let page: string | undefined;
+  let intent: string | undefined;
   try {
     page = clip(location.pathname);
+    // Buttons that send visitors to the booking page tag the link with ?intent=…
+    // so a booking shows which button it came from. Allow only a short slug.
+    const raw = new URLSearchParams(location.search).get("intent");
+    intent = raw && /^[a-z0-9-]{1,60}$/.test(raw) ? raw : undefined;
   } catch {
     page = undefined;
   }
-  return { ...ft, ...(page ? { page } : {}) };
+  return { ...ft, ...(page ? { page } : {}), ...(intent ? { intent } : {}) };
 }
 
 /** Pushes a dataLayer event for GTM. Never throws. */
