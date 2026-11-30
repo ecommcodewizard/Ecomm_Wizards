@@ -279,7 +279,7 @@ export default function BookCallPage() {
         .bkc-sticky { display:none; }
 
         @media (max-width:1024px){ .bkc-h1 { font-size:38px; } }
-        @media (max-width:900px){ .bkc-book-grid { grid-template-columns:1fr; gap:30px; } }
+        @media (max-width:900px){ .bkc-book-grid { grid-template-columns:1fr; gap:30px; } .bkc-cal-card { order:-1; } }
         @media (max-width:768px){ .bkc-cs-grid { grid-template-columns:repeat(2,1fr); gap:16px; } .bkc-cs-card-4th { display:flex !important; } }
         @media (max-width:640px){
           .bkc-h1 { font-size:30px; line-height:1.2; }

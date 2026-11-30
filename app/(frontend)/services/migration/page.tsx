@@ -38,7 +38,8 @@ export const metadata: Metadata = {
 };
 
 const CONSULT_URL = "/book-shopify-consultation";
-const AUDIT_URL = "/free-shopify-store-audit";
+// "See How Migration Works" scrolls to the phases section on this page.
+const AUDIT_URL = "#migration-phases";
 
 const GRADIENT_TEXT = {
   background: "var(--brand-gradient)",
@@ -240,7 +241,7 @@ const FIX_CARDS = [
   {
     title: "See It Before You Sign",
     body: "Still weighing your options? Book a free migration test drive and watch us move a sample of your data to Shopify with zero risk. You will see the quality of our Shopify migration services firsthand before you commit a single dollar.",
-    cta: { label: "Start My Free Test Drive", href: "/free-shopify-store-audit" },
+    cta: { label: "Start My Free Test Drive", href: "/book-shopify-consultation?intent=migration-test-drive" },
     img: "/images/call-image_1024x1024.webp",
   },
   {
@@ -495,7 +496,7 @@ export default function Page() {
       </section>
 
       {/* 4 — From Old Platform to Shopify in Three Phases */}
-      <section className="mig-phases">
+      <section className="mig-phases" id="migration-phases">
         <div className="mig-phases-inner">
           <h2 className="mig-phases-h2">From Old Platform to Shopify in Three Phases</h2>
           <ol className="mig-phases-list">
