@@ -1,7 +1,7 @@
 # ECOMM WIZARDS — SEO + GEO BOOKINGS OPERATING PLAN
 ### How we run SEO, AEO and GEO for ecommwizards.com, week by week, to get more booked calls
 
-**Version:** 1.0 · 16 Nov 2026 · **Owner:** Mateen (ecommcodewizard) · **Operator:** Claude (Claude Code in this repo)
+**Version:** 1.2 · 1 Dec 2026 · **Owner:** Mateen (ecommcodewizard) · **Operator:** Claude (Claude Code in this repo)
 **Rulebook:** [MASTER-SEO-GEO-PLAN.md](MASTER-SEO-GEO-PLAN.md) (v1.0). This file is the site-specific instance of that plan; every `§x` below points to the Master Plan section where the full method lives.
 **Working log:** [SEO-GEO-Site-Tracker.xlsx](SEO-GEO-Site-Tracker.xlsx) (Checklist, Routine, Approvals, Keywords, Content, Links, AI Prompts, KPIs, Weekly Bookings, Change Log).
 
@@ -30,6 +30,7 @@
 - L. Tools, skills & prompts map
 - M. Rules for anyone (human or AI) working on this site
 - N. Change history
+- O. The automated manager
 
 ---
 
@@ -92,6 +93,32 @@
 19. No IndexNow.
 20. No UK / Canada / Australia content at all, although these are target markets.
 
+### A.5 Search Console check (1 Dec 2026)
+Read directly in Search Console (domain property; mateen.asghar.14@gmail.com now has Full access). Last 3 months, 29 Aug – 28 Nov 2026:
+
+| Check | Result |
+|---|---|
+| Manual actions / Security issues | None / none |
+| Sitemap URLs indexed | **168 of 179** (up from ~120 on 16 Nov): 6 discovered not crawled, 4 crawled not indexed, 1 Google-chosen canonical |
+| Totals | 50 clicks · 32K impressions · 0.2% CTR · average position 55.2 |
+| Trend | Flat until mid-October, then impressions rose to ~2K/day by late November |
+| Clicks | Almost all brand ("ecom wizards", "ecomwizards", "ecom wizard") |
+| Junk URLs | ~406K not indexed (205K "page with redirect", 157K "crawled – not indexed", 41K alternate canonical): the `?c=` spam, out of the index; see [disavow/README.md](disavow/README.md) §2 |
+| Top non-brand queries | "shopify plus development agency" 2,130 impr · "shopify plus agency" 2,061 · "shopify migration agency" 655 · "ecommerce seo agency" 609 · "shopify development agency" 573 — all 0 clicks |
+
+**Verdict:** no penalty and no indexing failure. Real pages are indexed and gaining impressions but rank too low (avg. position 55) to earn clicks. Work = push money pages from positions 20–60 onto page 1: cannibalisation fixes, stronger money pages, internal links, earned authority.
+
+**Cannibalisation found (blog post outranking its own service page):**
+
+| Queries containing | Blog post | Service page |
+|---|---|---|
+| "shopify plus" | `/insights/shopify-plus-development-agency` 6,383 impr (+ `/insights/shopify-plus-consultants` 492) | `/services/shopify-plus-development` 2,496 impr |
+| "cro" | `/insights/shopify-cro-agency` 438 impr | `/services/shopify-cro-agency` 992 impr |
+
+**Ahrefs GSC Insights** has imported nothing since ~8 Jul 2026 although the Google account is linked; owner re-authorised it on 1 Dec. Recheck 2 Dec. Until it resumes, Search Console is read directly.
+
+**Booking page wording:** `/book-shopify-consultation` is titled "Free Shopify Strategy Consultation". The Ecomm Wizards Copy Standard v2 (§8.4, kept in the Claude project) bans "free consultation" and "strategy session" and specifies one offer with two doors (book a call, or request the written audit). Fix in P0 Conversion.
+
 ---
 
 ## B. CLASSIFICATION (§0, §3)
@@ -111,7 +138,7 @@ Filled in [intake.md](intake.md) and the tracker's *Site Intake* tab. Summary:
 | BL Blog | **Y** | `/insights` |
 | INT More than one country | **Y** | US/UK/CA/AU |
 | PHY Physical location | **Pending** | depends on the GBP office (§I) |
-| NEG Spam-link spike | **Y** | ~409k `?c=` spam URLs |
+| NEG Spam-link spike | **Y** | ~409k `?c=` spam URLs; ~850 spam referring domains since May 2026 ([disavow/](disavow/)). The owner also ran bulk free-list/directory submissions in the same period (stopped 1 Dec, H.4) |
 | SEAS Seasonal | **Y** | BFCM code freeze now; January–March replatforming peak |
 | MKT New market | **Y** | UK/CA/AU have no content yet |
 | NOCONV Traffic but few leads | **Set after baseline** | |
@@ -121,7 +148,7 @@ Filled in [intake.md](intake.md) and the tracker's *Site Intake* tab. Summary:
 Confirmed from GSC in week 1 (3 months vs same period last year), re-checked every quarter.
 | Section / market | Expected stage | Route |
 |---|---|---|
-| US — home + services | C or D | §17.2 |
+| US — home + services | **C (confirmed 1 Dec 2026: 32K impr / 3 mo, avg. pos. 55, CTR 0.2%)** | §17.2, quick-win focus |
 | US — city pages | B or C | §17.2, quick-win focus + R8 review |
 | Blog `/insights` | B or C | §17.2 |
 | UK / CA / AU | B | treat as new market (§10.4) |
@@ -228,6 +255,7 @@ Each line becomes a tracker Checklist row with Priority, Effort, Type and its §
 - [ ] `/seo audit` + `/seo technical` → `seo/reports/`; triage with the §10.1 matrix (page value × issue).
 - [ ] GSC Pages report: every not-indexed reason; URL Inspection "View rendered HTML" for each template.
 - [ ] P10 orphan diff (crawl vs sitemap vs GSC); redirect chains; trailing slash and canonical consistency; 404/410 decisions logged.
+- [ ] **First (found 1 Dec, A.5):** re-angle `/insights/shopify-plus-development-agency` and `/insights/shopify-plus-consultants` to informational intent (how to choose, what it costs) with a prominent link to `/services/shopify-plus-development`; same for `/insights/shopify-cro-agency` → `/services/shopify-cro-agency`. These posts live in Payload (CMS), not code. Merge + 301 only if a post can't hold a distinct intent (D1 approval if more than 10% of pages).
 - [ ] Cannibalisation map: `shopify-development-agency` vs `shopify-store-development` vs `shopify-2-0-development` vs the `ecommerce-agency` hub vs city pages; `shopify-store-audit` vs `/free-shopify-store-audit`; `shopify-cro-agency` vs `a-b-testing` → one intent per page (merge / 301 / canonical / re-angle).
 - [ ] Title + meta rewrites (P18/P19) on pages whose CTR is below **our own CTR-by-position curve**.
 - [ ] Striking-distance queries (positions 5–20; 21–40 = topic gaps) → add sections with P14.
@@ -342,6 +370,8 @@ Clutch, GoodFirms, DesignRush, Sortlist, UpCity, Shopify Partner directory, Link
 - Podcast guesting on Shopify/ecommerce shows; unlinked mention reclaim; Klaviyo and app-partner links.
 - Linkable assets that double as lead magnets: migration-cost calculator, store-speed checker.
 - Every link vetted (§12.6); natural anchors; paid links/exchanges only with R1/R2 approval (default: no).
+- **No more bulk directory, profile or free-backlink-list submissions** (decided 1 Dec 2026): they added no measurable authority (DR still 15). Only complete, genuine profiles on the H.3 list. Spam domains: keep the [disavow/](disavow/) process.
+- Target: 4–8 earned links a month from relevant DR 40+ sites. DR 30–35 in 12 months is an estimate, not a promise.
 
 ### H.5 Local (§13) — decision first
 - Is the GBP office real and staffed, and in a target market (About page says Toronto)?
@@ -352,7 +382,9 @@ Clutch, GoodFirms, DesignRush, Sortlist, UpCity, Shopify Partner directory, Link
 
 ## I. INPUTS NEEDED FROM THE OWNER
 ★ = blocks work.
-- ★ Access: GSC, GA4, GTM, Bing WMT, GBP (add Claude's workflow via exports or shared logins as you prefer).
+- ★ Access: GSC ✅ (1 Dec: mateen.asghar.14@gmail.com, Full), GA4, GTM, Bing WMT, GBP.
+- Booking page: who takes the calls (name, photo), audit turnaround and format, two testimonials with permission.
+- Proof for "150+ stores" and the NEOM / Feetures / Dryrobe / Capelli figures on the booking page.
 - ★ The real Cal.com event link; whether the Cal plan supports webhooks.
 - ★ Real contact phone + email (WhatsApp optional).
 - ★ GBP office: real address? staffed? which city?
@@ -430,3 +462,28 @@ BFCM note: the site is not an e-commerce store, so no freeze applies to us, but 
 |---|---|---|
 | 2026-11-16 | v1.0 created from MASTER-SEO-GEO-PLAN v1.0 + code review of the repo | Claude, approved by owner |
 | 2026-11-16 | v1.1: added audit findings 6a–6f, corrected items 6, 14, 17; Ahrefs via connector (Lite API units) | Claude |
+| 2026-12-01 | v1.2: A.5 Search Console check; stage C confirmed; blog-vs-service cannibalisation first in P1; stop bulk link submissions; booking-page wording; new section O (automated manager) | Claude, pending owner approval |
+
+---
+
+## O. THE AUTOMATED MANAGER
+A scheduled Claude session runs this plan every weekday when the owner is busy. It follows sections J and M, [STATUS.md](STATUS.md) and the repo's `CLAUDE.md`, and updates STATUS.md at the end of each run.
+
+**What it may do on its own:** read Search Console (directly or via Ahrefs GSC Insights), Ahrefs (check units first; they reset on the 10th) and `seo/reports/`; pick the day's work from STATUS.md §4 and the P0–P3 lists (bookings first); write briefs, drafts and code on a branch; run `npm run build`, `lint`, `typecheck` (and `geo:check` for city pages); open a PR; fill the tracker's Change Log.
+
+**What always waits for the owner:**
+- Merging any PR (merging to `main` deploys to production).
+- New pages or posts; new claims about clients, results, store counts or partner tiers; anything marked `[NEEDS INPUT]`.
+- New city pages (R8), deleting/merging pages (D1), site-wide robots/sitemap/redirect rules, disavow uploads, outreach sends, anything else in the Permission Gate (§2).
+
+**Daily report:**
+```
+Ecomm Wizards SEO — <date>
+Bookings yesterday / 7 days · booking-page visits · CTA clicks
+Alarms: manual action, indexed count down 10%+, booking events silent 48h, new 404s on money pages, referring-domain spike
+PRs opened (link, what, why, §)
+Waiting for your decision
+Blocked on (what and who)
+Next 3 tasks
+```
+
