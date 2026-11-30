@@ -10,6 +10,7 @@ import config from "@payload-config";
 import { getPayload } from "payload";
 
 import { TOPICS, type Post, type TopicSlug } from "./posts";
+import { MERGED_POSTS } from "./merged";
 
 const KNOWN_TOPICS = new Set<string>(TOPICS.map((t) => t.slug));
 // Used when a category exists in the CMS that is not one of the fixed topics.
@@ -347,7 +348,9 @@ async function listPostsUncached(): Promise<Post[]> {
     overrideAccess: false,
   });
 
-  return (docs as PostDoc[]).map((doc) => toPost(doc, toArticle(doc)));
+  return (docs as PostDoc[])
+    .filter((doc) => !Object.hasOwn(MERGED_POSTS, String(doc.slug ?? "")))
+    .map((doc) => toPost(doc, toArticle(doc)));
 }
 
 export const getPost = cache(

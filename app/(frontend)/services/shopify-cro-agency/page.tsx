@@ -8,6 +8,7 @@ import CaseStudySlider, { type CaseStudySlide } from "@/components/sections/Case
 import ServiceSchema from "@/components/seo/ServiceSchema";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import RelatedServices from "@/components/sections/RelatedServices";
+import AgencyScorecard from "@/components/sections/AgencyScorecard";
 import LazyAutoplayVideo from "@/components/ui/LazyAutoplayVideo";
 import { lightVideoFor, videoPosterFor } from "@/lib/case-study-videos";
 
@@ -1191,6 +1192,84 @@ Most brands try to run CRO themselves with a cheap tool and no strategy. A Shopi
           @media (max-width:640px) { .scro-results-section { padding:20px 16px !important; } .scro-results-heading { font-size:26px !important;line-height:34px !important; } .scro-results-desc { font-size:15px !important;line-height:24px !important; } }
         ` }} />
       </section>
+
+      {/* ── §13b How to judge a CRO agency (merged from /insights/shopify-cro-agency, 301'd here) ── */}
+      <AgencyScorecard
+        id="how-to-choose"
+        ariaLabel="How to choose a Shopify CRO agency"
+        label="Before you hire anyone"
+        heading="How to Judge a Shopify CRO Agency, Including Us"
+        intro={<p>Four questions on the first call tell you more than any pitch deck. Here they are, with the red flag to listen for and our own answer.</p>}
+        points={[
+          {
+            point: "How they call a winner",
+            ask: "“How long will each test run, and how many orders do you need before you call it?”",
+            redFlag: "A winner called after two days, or no rule set before the test starts.",
+            ours: "Test length and sample size are set before launch. We require 95% statistical significance before we call any test a winner.",
+          },
+          {
+            point: "The traffic floor",
+            ask: "“What’s the smallest traffic level where you’d still run a test?”",
+            redFlag: "“Any store can test.”",
+            ours: <>Below about 5,000 monthly sessions, A/B tests take too long to be reliable. We recommend a <Link href="/services/shopify-store-audit">store audit</Link> instead and tell you before you spend money on a program.</>,
+          },
+          {
+            point: "What happens when a test loses",
+            ask: "“Show me a losing test and what you did next.”",
+            redFlag: "Reports that only ever show wins.",
+            ours: "Losing tests go in the same report as winners, with what we learned. You see revenue impact for every test, not just conversion rate.",
+          },
+          {
+            point: "Who builds the changes",
+            ask: "“Who writes the code, who runs QA, and who checks results after launch?”",
+            redFlag: "A list of ideas handed to your developers, and a test that stalls for weeks in the handoff.",
+            ours: "Design, development and testing sit in one team. Winning variants ship permanently into your theme, so you keep them.",
+          },
+        ]}
+        ctaText="Book a call and bring these questions"
+        ctaHref="/book-shopify-consultation?intent=cro-scorecard"
+      >
+        <div className="asc-sub">
+          <h3>Ready for testing, or fix the basics first?</h3>
+          <div className="asc-two">
+            <div className="asc-box">
+              <h4>Signs you’re ready</h4>
+              <ul>
+                <li>Your traffic is steady and you check analytics every week.</li>
+                <li>You’ve tried fixes, but the results came and went.</li>
+                <li>The store works, but conversion rate has been flat for months.</li>
+                <li>You know your margins well enough to say what a sale is worth.</li>
+              </ul>
+            </div>
+            <div className="asc-box">
+              <h4>Fix these first</h4>
+              <ul>
+                <li>Tracking is broken, so you can’t trust the numbers: <Link href="/services/shopify-analytics-and-tracking-setup">analytics and tracking setup</Link>.</li>
+                <li>Pages load slowly, especially on mobile: <Link href="/services/shopify-speed-optimization">speed optimization</Link>.</li>
+                <li>Your offer is hard to explain in one sentence: a <Link href="/services/shopify-store-audit">store audit</Link> shows where that costs you sales.</li>
+              </ul>
+            </div>
+          </div>
+          <p style={{ marginTop: 12 }}>Testing a broken store just shows you the same leaks again.</p>
+        </div>
+
+        <div className="asc-sub">
+          <h3>Red flags</h3>
+          <ul>
+            <li>A promised lift with no baseline numbers.</li>
+            <li>No sample test plan or report they can show you.</li>
+            <li>No clear rule for deciding a winner.</li>
+            <li>Tests run on too little traffic to give a reliable result.</li>
+            <li>Changes go live without a QA step.</li>
+          </ul>
+          <p>One gap can be a busy week. Two or more is a reason to keep looking.</p>
+        </div>
+
+        <div className="asc-sub">
+          <h3>What good proof looks like</h3>
+          <p>A case study is proof only if it shows the starting conversion rate and AOV, what changed, how long the test or project ran, the result including tests that didn’t win, and what the team learned. Our <Link href="/case-studies/111skin-shopify-cro-redesign">111SKIN</Link> and <Link href="/case-studies/candy-kittens-shopify-food-beverage-cro">Candy Kittens</Link> case studies show the before-and-after numbers. Both paired a rebuild with testing, so we label them that way. Ask any agency to split those gains for you.</p>
+        </div>
+      </AgencyScorecard>
 
       {/* ── §14 FAQ (WHITE) ── */}
       <section

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { MERGED_POSTS } from "./lib/blog/merged";
 import { withPayload } from "@payloadcms/next/withPayload";
 
 const nextConfig: NextConfig = {
@@ -112,6 +113,12 @@ const nextConfig: NextConfig = {
     return [
       // The blog launched at /blog and moved to /insights.
       { source: "/blog", destination: "/insights", permanent: true },
+      // Posts merged into service pages (lib/blog/merged.ts). Also catch the old /blog path
+      // so it goes straight to the service page instead of chaining through /insights.
+      ...Object.entries(MERGED_POSTS).flatMap(([slug, destination]) => [
+        { source: `/insights/${slug}`, destination, permanent: true },
+        { source: `/blog/${slug}`, destination, permanent: true },
+      ]),
       { source: "/blog/:slug", destination: "/insights/:slug", permanent: true },
       {
         source: "/shopify-app-setup-and-app-optimization",
