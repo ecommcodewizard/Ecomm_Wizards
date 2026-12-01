@@ -81,7 +81,7 @@ const FOOTER = `## Company
 - [Contact](${SITE_URL}/contact-shopify-agency): Get in touch to scope a Shopify project.
 
 ## Get Started
-- [Book a Free Consultation](${SITE_URL}/book-shopify-consultation): Schedule a free Shopify strategy call.
+- [Book a Shopify Consultation Call](${SITE_URL}/book-shopify-consultation): A 30-minute call, then a free Loom audit of the one problem you name, within 2 business days.
 - [Free Shopify Store Audit](${SITE_URL}/free-shopify-store-audit): Request a no-cost audit of an existing Shopify store.
 
 ## Optional
