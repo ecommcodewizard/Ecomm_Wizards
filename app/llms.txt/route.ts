@@ -6,14 +6,18 @@
 // below is read from the geo registry, so a page added to GEO_PAGES or
 // SERVICE_GEO_PAGES appears here on its next deploy with no extra step.
 //
-// Static at build time: the content only changes when the code does.
+// Rebuilt at most hourly (like the sitemap): the guides section reads the
+// published blog posts from Payload, so a new post appears without a deploy.
+// listPosts() returns [] if the database is unreachable, and the section is
+// then left out rather than failing the route.
 // Facts here must match lib/brand-stats.ts and the owner's claim rules (no
 // Klaviyo partner claim; partner wording is Shopify Plus Partner).
 
 import { GEO_PAGES, SERVICE_GEO_PAGES, SITE_URL, hubPathToLabel, type LocationPage } from "@/lib/geo/registry";
 import type { GeoPage } from "@/lib/geo/types";
+import { listPosts } from "@/lib/blog/cms";
 
-export const dynamic = "force-static";
+export const revalidate = 3600;
 
 const HEADER = `# Ecomm Wizards
 
@@ -104,7 +108,17 @@ function locationSection(): string {
   return `## Location Pages\nShopify services written for brands in specific US cities and states.\n\n${blocks.join("\n\n")}\n`;
 }
 
-export function GET() {
-  const body = [HEADER, locationSection(), CASE_STUDIES, FOOTER].join("\n");
+/** Published guides from the blog. These are the pages AI answers most often
+ *  cite for "how to choose / what it costs / X vs Y" questions, so they are
+ *  listed with their own excerpt (already written to summarise the post). */
+async function guidesSection(): Promise<string> {
+  const posts = await listPosts();
+  if (!posts.length) return "";
+  const lines = posts.map((p) => `- [${p.title}](${SITE_URL}/insights/${p.slug}): ${p.excerpt.replace(/\s+/g, " ").trim()}`);
+  return `## Guides\nPractical guides on Shopify builds, migrations, CRO, SEO and integrations.\n\n${lines.join("\n")}\n`;
+}
+
+export async function GET() {
+  const body = [HEADER, locationSection(), CASE_STUDIES, await guidesSection(), FOOTER].filter(Boolean).join("\n");
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
