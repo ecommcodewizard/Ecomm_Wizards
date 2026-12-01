@@ -29,6 +29,7 @@
 - No links were ever bought → spam links get disavowed.
 - Markets: US, UK, Canada, Australia. Bookings today: 3–10/week.
 - Risky tactics (Master Plan §2): **none approved**.
+- **2 Dec 2026:** no public Shopify Partner Directory listing; partner account unknown (ask Haseeb). App partnerships: **Klaviyo, Recharge, Rebuy** (none of their directories list us yet). Toronto office is real and staffed; team also in the US (founder), Ukraine and Malaysia. Homepage hidden testimonials: **keep**. "Award-Winning": real award (name pending). Directory profiles on Clutch/DesignRush/GoodFirms/Sortlist: yes, later.
 
 ## 3. Waiting on the owner
 1. ~~Ahrefs export, PR #232/#233 merges, disavow upload~~ all done 1 Dec.
@@ -45,6 +46,7 @@
 7. Team bios, founder name, review profile links (Clutch, Google, Trustpilot), competitors per market (or "you propose").
 
 ## 4. Next steps for Claude (in order)
+0. **Earned links (started 2 Dec):** prospects in tracker tab *Link Prospects*; profile pack `seo/profiles/directory-profile-pack.md`; pitch drafts `seo/outreach/listicle-pitches.md`. Blocked on the partner-tier contradiction (site says "Shopify Platinum Partner" with no directory listing). After 10 Dec (Ahrefs API units reset): Link Intersect vs Swanky, Craftberry, Velstar, Domaine, Avex.
 1. ~~Code PR 1~~ → **PR #227 merged** 17 Nov. Verify live: sitemap has /insights, home schema logo is ImageObject, test booking shows a Source. Partner wording postponed until the tier is confirmed.
 1b. ~~Booking-path UX~~ → **PR #233**. Still open from that list: real `/reviews` content, contact details, Organization contactPoint + fuller sameAs (all need owner inputs). Sitemap lastmod skipped on purpose (see `app/sitemap.ts`).
 2. ~~Disavow rebuild~~ → PR #232. Decide the 4 domains in `disavow/review.txt`.
@@ -77,4 +79,5 @@
 | 2026-12-01 | GSC access granted; Search Console check (plan A.5): indexed but ranking too low, blog posts cannibalising Shopify Plus and CRO service pages. Plan v1.2 PR #231. Claude GitHub app installed on ecommcodewizard. |
 | 2026-12-01 (2) | GTM v7 published (site events → GA4). Full Ahrefs export → disavow rebuilt to 884 domains (PR #232). Booking-path fixes PR #233. Blog/service cannibalisation confirmed in GSC; merge awaits owner approval. GA4 access pending Haseeb. |
 | 2026-12-01 (3) | Merged & verified live: #234 blog→service merges + 301s, #235 150+, #236 404 fix (catch-all; #233's not-found.tsx alone didn't render with two root layouts), #237 booking button tag, #238 admin PKT. Disavow uploaded (884 domains) via new URL-prefix property. Test bookings confirm capture; website is one of several booking sources. Lesson: owner merges fast — never push follow-up commits to an open PR after saying it's ready; open a new PR. |
+| 2026-12-02 | Quick-wins pass: titles already right, pages sit at 50–78 → authority problem; internal links PR #240 (merged). Payload: Plus/CRO posts set to Draft, theme post links to theme service. Earned links started: SERPs dominated by agency listicles; no profiles on Shopify Partner Directory, Clutch, DesignRush, GoodFirms, Klaviyo/Recharge/Rebuy directories. Profile pack + pitch drafts. Flag: "Shopify Platinum Partner" claim vs no directory listing. |
 | 2026-11-17 | PR #227 opened: booking/lead attribution + tracking, sitemap blog + lastmod, blog schema fixes. Tested: typecheck, build, geo:check 5/5, local smoke test, headless-browser check of first touch + cta_click. `npm ci` run locally (node_modules now installed). |
