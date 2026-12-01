@@ -341,7 +341,7 @@ const WHY_REASONS = [
     Icon: IconCode,
     title: "Industry-Leading Expertise",
     body:
-      "150+ Migrations. Zero Data Lost. We have migrated stores for Harvard University, BarkBox, Olaplex, and hundreds more. That kind of track record does not happen by accident. It happens because the best Shopify migration agency treats every product, every customer record, and every redirect like it matters, because it does.",
+      "150+ Stores Built. Zero Data Lost on Every Migration. We have migrated stores for Harvard University, BarkBox, Olaplex, and more. That kind of track record does not happen by accident. It happens because the best Shopify migration agency treats every product, every customer record, and every redirect like it matters, because it does.",
   },
   {
     Icon: IconUser,
