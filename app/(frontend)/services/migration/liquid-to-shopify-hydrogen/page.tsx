@@ -64,7 +64,7 @@ const FAQS = [
   },
   {
     q: "How long does a Shopify Hydrogen migration take?",
-    a: "Most Hydrogen builds run six to twelve weeks depending on how custom the front end is and how many integrations you run. We scope the exact timeline on your discovery call and hand you a clear plan before any work starts.",
+    a: "Most Hydrogen builds run six to twelve weeks depending on how custom the front end is and how many integrations you run. We scope the exact timeline on your 30-minute call and hand you a clear plan before any work starts.",
   },
   {
     q: "Do I have to leave Shopify to use Hydrogen?",

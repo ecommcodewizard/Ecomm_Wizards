@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How long does it take to build a Shopify app?",
-    a: "It depends on the complexity and scope of your project. A simple private Shopify app with one or two integrations can be ready in a few weeks. A full-featured public app for the Shopify App Store, including design, development, QA, and the official Shopify app review process, typically takes two to four months. We provide a precise timeline during your discovery call.",
+    a: "It depends on the complexity and scope of your project. A simple private Shopify app with one or two integrations can be ready in a few weeks. A full-featured public app for the Shopify App Store, including design, development, QA, and the official Shopify app review process, typically takes two to four months. We provide a precise timeline during your 30-minute call.",
   },
   {
     q: "How much does Shopify app development cost?",

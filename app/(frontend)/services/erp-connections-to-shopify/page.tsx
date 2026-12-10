@@ -298,7 +298,7 @@ const FAQS = [
   },
   {
     q: "How long does a Shopify ERP integration take to build?",
-    a: "Most Shopify ERP integrations launch in 6 to 12 weeks depending on scope. A pre-built connector configuration for NetSuite or Dynamics can go live faster. Custom middleware builds for unusual ERPs or complex data flows take longer. We scope the exact timeline on your discovery call before any work starts.",
+    a: "Most Shopify ERP integrations launch in 6 to 12 weeks depending on scope. A pre-built connector configuration for NetSuite or Dynamics can go live faster. Custom middleware builds for unusual ERPs or complex data flows take longer. We scope the exact timeline on your 30-minute call before any work starts.",
   },
   {
     q: "How much does a Shopify ERP integration cost?",
@@ -766,7 +766,7 @@ export default function ERPPage() {
                   Ready to integrate?
                 </h3>
                 <p className="mt-5 text-[#334155] text-[15px] leading-[1.75]">
-                  You know your ERP and your Shopify store need to be connected. Book a free consultation and we will
+                  You know your ERP and your Shopify store need to be connected. Book a 30-minute call and we will
                   scope the right integration approach for your systems, data volume, and budget.
                 </p>
                 <a

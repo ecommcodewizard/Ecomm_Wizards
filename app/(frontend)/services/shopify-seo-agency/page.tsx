@@ -278,7 +278,7 @@ const BREADCRUMB_SCHEMA = {
 const FAQS = [
   {
     q: "How long does Shopify SEO take to show results?",
-    a: "Most stores using our Shopify SEO services see meaningful keyword movement within 60–90 days of technical and on-page work going live. Significant organic revenue impact typically comes in months 4–6 as content builds authority and links accumulate. SEO is a compounding channel: the gains in month 6 are larger than month 3, and month 12 larger than month 6. We share realistic expectations in the discovery call based on your current rankings and competition level.",
+    a: "Most stores using our Shopify SEO services see meaningful keyword movement within 60–90 days of technical and on-page work going live. Significant organic revenue impact typically comes in months 4–6 as content builds authority and links accumulate. SEO is a compounding channel: the gains in month 6 are larger than month 3, and month 12 larger than month 6. We share realistic expectations in the 30-minute call based on your current rankings and competition level.",
   },
   {
     q: "What makes Shopify SEO different from standard SEO?",
@@ -314,7 +314,7 @@ const FAQS = [
   },
   {
     q: "What is included in the monthly retainer?",
-    a: "Every Shopify SEO service retainer covers technical monitoring and fixes, keyword rank tracking and reporting, content production, link building, and a monthly strategy call. Scope scales with retainer size. We scope every engagement after the discovery call. No cookie-cutter packages.",
+    a: "Every Shopify SEO service retainer covers technical monitoring and fixes, keyword rank tracking and reporting, content production, link building, and a monthly strategy call. Scope scales with retainer size. We scope every engagement after the 30-minute call. No cookie-cutter packages.",
   },
 ];
 

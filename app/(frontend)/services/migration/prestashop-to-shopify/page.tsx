@@ -59,7 +59,7 @@ const FAQS = [
   },
   {
     q: "How long does a PrestaShop to Shopify migration take?",
-    a: "Most PrestaShop migrations run four to eight weeks depending on catalog size, custom modules, and the integrations you rely on. We scope the exact timeline on your discovery call and hand you a clear plan before any work starts.",
+    a: "Most PrestaShop migrations run four to eight weeks depending on catalog size, custom modules, and the integrations you rely on. We scope the exact timeline on your 30-minute call and hand you a clear plan before any work starts.",
   },
   {
     q: "Will my PrestaShop store go down during the migration?",

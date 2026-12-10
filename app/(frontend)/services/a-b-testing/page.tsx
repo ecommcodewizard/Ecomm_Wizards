@@ -252,7 +252,7 @@ const HOW_IT_WORKS = [
   {
     n: "1.",
     title: "Book",
-    desc: "Book a free 30 minute discovery call. We review your traffic patterns, seasonality, and KPIs to make sure Shopify A/B testing is the right move for your store right now, not just a shiny object.",
+    desc: "Book a free 30-minute call. We review your traffic patterns, seasonality, and KPIs to make sure Shopify A/B testing is the right move for your store right now, not just a shiny object.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-6 w-6">
         <path d="M4 5h16v15H4z" />

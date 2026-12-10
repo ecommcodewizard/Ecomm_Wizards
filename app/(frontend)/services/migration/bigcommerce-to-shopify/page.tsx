@@ -241,7 +241,7 @@ const FAQS = [
   },
   {
     q: "How long does a BigCommerce to Shopify migration take?",
-    a: "Most BigCommerce migrations run two to six weeks depending on catalog size, custom features, and integrations. We scope the exact timeline on your discovery call and give you a clear plan before any work begins.",
+    a: "Most BigCommerce migrations run two to six weeks depending on catalog size, custom features, and integrations. We scope the exact timeline on your 30-minute call and give you a clear plan before any work begins.",
   },
   {
     q: "Will my BigCommerce store go down during the migration?",

@@ -382,7 +382,7 @@ const SCRO_FAQS = [
   },
   {
     q: "How do we get started?",
-    a: "The first step is a free Discovery Call. We spend 30 minutes on your store's current conversion rate, your traffic sources, and what you want to improve. From there we scope either a standalone Shopify CRO audit or an ongoing program, with a fixed price and timeline agreed in writing before we start. Most clients move from the Discovery Call to a signed project within one week.",
+    a: "The first step is a free 30-minute call covering your store's current conversion rate, your traffic sources, and what you want to improve. From there we scope either a standalone Shopify CRO audit or an ongoing program, with a fixed price and timeline agreed in writing before we start. Most clients move from that call to a signed project within one week.",
   },
 ];
 

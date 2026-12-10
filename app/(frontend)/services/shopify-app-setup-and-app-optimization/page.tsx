@@ -273,7 +273,7 @@ const FAQS = [
   },
   {
     q: "How long does a Shopify app setup project take?",
-    a: "An audit and cleanup typically takes 3–5 business days. A full Shopify app setup including new app configuration, migration, and documentation runs 7–14 days depending on complexity. We give you a specific timeline after the discovery call.",
+    a: "An audit and cleanup typically takes 3–5 business days. A full Shopify app setup including new app configuration, migration, and documentation runs 7–14 days depending on complexity. We give you a specific timeline after the 30-minute call.",
   },
   {
     q: "What happens if an app conflicts with my theme?",
