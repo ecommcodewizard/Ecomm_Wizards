@@ -137,7 +137,7 @@ function rich(s: string, linkColor = "#1F7A45"): ReactNode {
   return parts;
 }
 
-function PillCta({ label = "Book a Free Discovery Call" }: { label?: string }) {
+function PillCta({ label = "Book a 30-minute call" }: { label?: string }) {
   return (
     <span className="group inline-flex p-[2px] rounded-full" style={{ background: GRADIENT }}>
       <Link href="#book-a-call" className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]" style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}>
@@ -298,7 +298,7 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
             <h2 style={{ color: C_DARK, fontSize: 42, fontWeight: 700, lineHeight: 1.2, margin: "12px 0 0" }}>{page.services.heading}</h2>
             <p className="mt-5" style={{ color: C_TEXT, fontSize: 16, lineHeight: "28px" }}>{rich(page.services.intro)}</p>
             <Link href="#book-a-call" className="std-cta-sol mt-8">
-              Book a Free Discovery Call
+              Book a 30-minute call
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden><path d="M0 5H14M14 5L9 0M14 5L9 10" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Link>
           </div>
@@ -466,7 +466,7 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
       <section id="book-a-call" style={{ background: C_CREAM, padding: "60px 20px 64px", scrollMarginTop: "90px" }} aria-label={page.book.heading}>
         <div className="mx-auto sda-book-grid" style={{ maxWidth: "1220px" }}>
           <div>
-            <p className="sda-book-label">Free Discovery Call</p>
+            <p className="sda-book-label">30-minute call</p>
             <h2 className="sda-book-h2" style={{ color: C_DARK }}>{page.book.heading}</h2>
             <p className="sda-book-sub" style={{ color: "rgba(0,0,0,0.72)", maxWidth: 500 }}>{page.book.sub}</p>
             <div className="sda-book-wyg">
@@ -497,7 +497,7 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
 
       <RelatedServices current={page.hub} />
 
-      <a href="#book-a-call" className="sda-spin-cta" aria-label="Book a free discovery call">
+      <a href="#book-a-call" className="sda-spin-cta" aria-label="Book a 30-minute call">
         <span className="sda-spin-cta-disc">
           <svg className="sda-spin-cta-text" viewBox="0 0 100 100" aria-hidden>
             <defs><path id="svcSpinPath" d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" /></defs>
