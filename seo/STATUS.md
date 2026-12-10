@@ -87,3 +87,17 @@
 | 2026-12-02 | Quick-wins pass: titles already right, pages sit at 50–78 → authority problem; internal links PR #240 (merged). Payload: Plus/CRO posts set to Draft, theme post links to theme service. Earned links started: SERPs dominated by agency listicles; no profiles on Shopify Partner Directory, Clutch, DesignRush, GoodFirms, Klaviyo/Recharge/Rebuy directories. Profile pack + pitch drafts. Flag: "Shopify Platinum Partner" claim vs no directory listing. |
 | 2026-12-10 | Ahrefs units reset → Link Intersect vs 5 agencies: 55 gap domains (PR #247); app directories are the biggest group (Recharge 5/5). Owner: Nosto/Okendo/Gorgias partners; listings parked. Booking page one-offer rewrite (#246) and 39 button labels (#248) merged; booking page verified live. Old red GitHub Actions runs explained (deleted workflow). Owner reconnected Google in Ahrefs; GSC data not flowing yet. |
 | 2026-11-17 | PR #227 opened: booking/lead attribution + tracking, sitemap blog + lastmod, blog schema fixes. Tested: typecheck, build, geo:check 5/5, local smoke test, headless-browser check of first touch + cta_click. `npm ci` run locally (node_modules now installed). |
+
+## 8. Scheduled manager (set up 10 Dec 2026)
+Runs while the owner is away, asleep or busy. Owner decisions 10 Dec: small changes may go live without waiting (CLAUDE.md exception, Approvals SA-01), direct Search Console data via a service account, a Google Sheet board for yes/no answers, daily summary at 20:53 PKT.
+
+| Piece | Where |
+|---|---|
+| Manager runs | Scheduled task "Ecomm Wizards SEO manager": 13:17 PKT (work) and 20:53 PKT (work + daily summary push) |
+| Watchdog | Scheduled task "Ecomm Wizards SEO watchdog", 09:53 PKT: restarts the manager once if it skipped a day; alerts only on problems |
+| Board | Google Sheet "Ecomm Wizards SEO Manager board" (`1n6p6UO9HcOaULMpNeo8eWDSXP6LJkIR-r4cRwac36Uw`): tabs Manager (owner types yes/no in column M), Plan, Approvals, Manager Log |
+| Search Console data | `.github/workflows/gsc-daily.yml` (06:23 PKT) runs `scripts/seo/gsc-daily.mjs` and commits `gsc/latest.json`, `gsc/inspect.json`, `gsc/history.csv` to the **`seo-data` branch** (never main, so no deploy). Needs repo secret `GSC_SERVICE_ACCOUNT_JSON` (owner setup, board row AWAY-01) |
+| Blog CTR fixes | `lib/blog/meta-overrides.ts` (beats the Payload SEO tab), because the manager can't sign in to /cms |
+| Change record | Tracker Change Log (repo xlsx) + one PR per change |
+
+What it can't do alone: earned links (parked by owner), new pages/merges/redirects (owner yes on the board), anything in Chrome (Search Console "Request indexing", CMS edits), bookings counts until GA4 access lands.
