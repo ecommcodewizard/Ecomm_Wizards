@@ -93,7 +93,7 @@ Runs while the owner is away, asleep or busy. Owner decisions 10 Dec: small chan
 
 | Piece | Where |
 |---|---|
-| Manager runs | Scheduled task "Ecomm Wizards SEO manager": 13:17 PKT (work) and 20:53 PKT (work + daily summary push) |
+| Manager runs | Scheduled task "Ecomm Wizards SEO manager": 13:53 PKT (work) and 20:53 PKT (work + daily summary push) |
 | Watchdog | Scheduled task "Ecomm Wizards SEO watchdog", 09:53 PKT: restarts the manager once if it skipped a day; alerts only on problems |
 | Board | Google Sheet "Ecomm Wizards SEO Manager board" (`1n6p6UO9HcOaULMpNeo8eWDSXP6LJkIR-r4cRwac36Uw`): tabs Manager (owner types yes/no in column M), Plan, Approvals, Manager Log |
 | Search Console data | `.github/workflows/gsc-daily.yml` (06:23 PKT) runs `scripts/seo/gsc-daily.mjs` and commits `gsc/latest.json`, `gsc/inspect.json`, `gsc/history.csv` to the **`seo-data` branch** (never main, so no deploy). Needs repo secret `GSC_SERVICE_ACCOUNT_JSON` (owner setup, board row AWAY-01) |
