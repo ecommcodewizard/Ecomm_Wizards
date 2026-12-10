@@ -364,7 +364,7 @@ export default function Page() {
                 className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Strategy Call</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
               </Link>
             </span>
@@ -445,7 +445,7 @@ export default function Page() {
               Every engagement covers an audit, configuration, speed testing, <Link href="/services/shopify-analytics-and-tracking-setup" style={{ color: "#1F7A45", textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 600 }}>tracking setup</Link>, and 30 days of monitoring. No add-ons, no surprises.
             </p>
             <Link href="/book-shopify-consultation" className="std-cta-sol mt-8">
-              Book a Free Strategy Call
+              Book a 30-minute call
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden>
                 <path d="M0 5H14M14 5L9 0M14 5L9 10" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -567,7 +567,7 @@ export default function Page() {
                 className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Strategy Call</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
               </Link>
             </span>
@@ -671,7 +671,7 @@ export default function Page() {
                 className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Strategy Call</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
               </Link>
             </span>

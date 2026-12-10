@@ -168,7 +168,7 @@ const WHAT_YOU_GET = [
 
 const POS_PRO_PERKS = [
   {
-    title: "Book a Free Consultation",
+    title: "Book a 30-minute call",
     desc: "Get a free POS Terminal (valued at $349) for every location. High-end payment device with a customer-facing screen included. We handle the full Shopify POS hardware setup and integration remotely.",
   },
   {
@@ -321,7 +321,7 @@ export default function ShopifyPOSSetupPage() {
                 className="group inline-flex items-center justify-center gap-3 rounded-full bg-black hover:bg-white transition-all duration-300 px-[28px] py-[16px] sm:px-[40px] sm:py-[20px] text-[15px] sm:text-[16px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Consultation</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <svg width="18" height="13" viewBox="0 0 15 10.55" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white group-hover:text-black transition-colors duration-300">
                   <path d="M0 5.275H15M15 5.275L9.5 0M15 5.275L9.5 10.55" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -374,7 +374,7 @@ export default function ShopifyPOSSetupPage() {
                       className="group inline-flex items-center justify-center gap-3 rounded-full bg-black hover:bg-white transition-all duration-300 px-[28px] py-[16px] sm:px-[40px] sm:py-[20px] text-[15px] sm:text-[16px]"
                       style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
                     >
-                      <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Consultation</span>
+                      <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                       <svg width="18" height="13" viewBox="0 0 15 10.55" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white group-hover:text-black transition-colors duration-300">
                         <path d="M0 5.275H15M15 5.275L9.5 0M15 5.275L9.5 10.55" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
@@ -483,7 +483,7 @@ export default function ShopifyPOSSetupPage() {
                     className="group inline-flex items-center justify-center gap-3 rounded-full bg-black hover:bg-white transition-all duration-300 px-[28px] py-[16px] sm:px-[40px] sm:py-[20px] text-[15px] sm:text-[16px]"
                     style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
                   >
-                    <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Consultation</span>
+                    <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                     <svg width="18" height="13" viewBox="0 0 15 10.55" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white group-hover:text-black transition-colors duration-300">
                       <path d="M0 5.275H15M15 5.275L9.5 0M15 5.275L9.5 10.55" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -570,7 +570,7 @@ export default function ShopifyPOSSetupPage() {
                     className="group inline-flex items-center justify-center gap-3 rounded-full bg-black hover:bg-white transition-all duration-300 px-[28px] py-[16px] sm:px-[40px] sm:py-[20px] text-[15px] sm:text-[16px]"
                     style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500 }}
                   >
-                    <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Consultation</span>
+                    <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                     <svg width="18" height="13" viewBox="0 0 15 10.55" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white group-hover:text-black transition-colors duration-300">
                       <path d="M0 5.275H15M15 5.275L9.5 0M15 5.275L9.5 10.55" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>

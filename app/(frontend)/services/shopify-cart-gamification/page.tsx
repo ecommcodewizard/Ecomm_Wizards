@@ -356,7 +356,7 @@ export default function Page() {
               We add the mechanics that fit your store and your margins, from free-shipping bars to tiered rewards, gift-with-purchase, and in-cart upsells. We test each one against your current cart, so you ship changes that pay for themselves.
             </p>
             <Link href="/book-shopify-consultation" className="std-cta-sol mt-8">
-              Book a Free Consultation
+              Book a 30-minute call
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden>
                 <path d="M0 5H14M14 5L9 0M14 5L9 10" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
