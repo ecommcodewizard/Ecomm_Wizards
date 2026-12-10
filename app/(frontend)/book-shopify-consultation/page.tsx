@@ -9,10 +9,10 @@ import { lightVideoFor, videoPosterFor } from "@/lib/case-study-videos";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://ecommwizards.com/book-shopify-consultation" },
-  openGraph: og("/book-shopify-consultation", "Book a Free Consultation"),
-  title: "Free Shopify Strategy Consultation",
+  openGraph: og("/book-shopify-consultation", "Book a Shopify Consultation Call"),
+  title: "Book a Shopify Consultation Call",
   description:
-    "Book a free Shopify consultation to improve CRO, SEO, UX, and performance. Get expert insights to increase conversions and grow your ecommerce revenue.",
+    "Book a 30-minute call. Name the one thing hurting your Shopify store and we send you a Loom audit of it within 2 business days. No sales sequence.",
 };
 
 const C_DARK  = "#000000";
@@ -23,11 +23,9 @@ const GRADIENT = "linear-gradient(110deg, #A8F0B4 0%, #C8F57A 16.83%, #3DC77A 29
 
 /* ── What you'll get on the call ── */
 const WHAT_YOU_GET = [
-  "Increase your Shopify conversion rate (CRO) and AOV",
-  "Identify hidden revenue leaks across your funnel",
-  "Improve Shopify speed, UX, and technical performance",
-  "Reduce reliance on apps and developer bottlenecks",
-  "Build a scalable Shopify Plus growth roadmap",
+  "What is actually happening, measured, not guessed",
+  "Why it is happening: the cause, not the symptom",
+  "How to fix it, in enough detail that you or another team could do it",
 ];
 
 /* ── Case studies (duplicated from the Shopify Development Agency page) ── */
@@ -80,10 +78,11 @@ const CASE_STUDIES = [
 
 /* ── FAQs ── */
 const BOOK_FAQS = [
-  { q: "Is this Shopify consultation really free?", a: "Yes. We offer a free 30-minute Shopify strategy consultation for qualified ecommerce brands looking to scale." },
-  { q: "Do you work with Shopify Plus brands?", a: "Yes. We specialize in Shopify Plus development, migration, CRO, and enterprise ecommerce growth strategies." },
-  { q: "How should I prepare for the call?", a: "Please share your Shopify store URL, current revenue range, and primary growth challenges so we can provide actionable insights during the call." },
-  { q: "Is this a sales call?", a: "No. This is a strategic Shopify consultation designed to provide value and determine if we're a strong long-term fit." },
+  { q: "Is this a sales call?", a: "No. We spend the call on your store and the problem you name, not on a pitch deck. Afterwards you get the Loom audit, and we don't put you on an email sequence. If you want to talk about a project, you ask us." },
+  { q: "Is the audit really free?", a: "Yes. The call and the audit cost nothing, and you don't have to work with us afterwards. The audit is how we show you what working with us is like." },
+  { q: "What do I need to prepare?", a: "Your store URL and the one thing you most want fixed. That's enough. Your revenue range helps us judge what's worth doing, but it's optional." },
+  { q: "What if I'm not ready to hire anyone?", a: "Book anyway. Plenty of people use the audit to fix the problem with their own team. And if your store has under about 5,000 monthly sessions, we'll tell you A/B testing isn't worth paying for yet." },
+  { q: "Do you work with Shopify Plus brands?", a: "Yes. Shopify Plus builds, migrations to Shopify, CRO and integrations are most of our work." },
 ];
 
 const CheckIcon = () => (
@@ -108,17 +107,17 @@ export default function BookCallPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       {/* ── §1 Hero (compact, DARK) ── */}
-      <section style={{ background: C_DARK }} aria-label="Book a free Shopify consultation">
+      <section style={{ background: C_DARK }} aria-label="Book a Shopify consultation call">
         <div className="mx-auto" style={{ maxWidth: "1040px", padding: "54px 20px 56px", textAlign: "center" }}>
-          <span className="bkc-badge">Free Shopify Consultation</span>
+          <span className="bkc-badge">30-minute call + free audit</span>
           <h1 className="bkc-h1" style={{ color: C_WHITE }}>
-            Talk to Senior Shopify Experts and<br className="bkc-h1-br" />{" "}
+            Book a 30-minute Shopify consultation<br className="bkc-h1-br" />{" "}
             <span style={{ background: GRADIENT, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
-              Walk Away With a Clear Growth Plan.
+              and get a free audit of your biggest problem.
             </span>
           </h1>
           <p className="bkc-hero-p" style={{ color: "rgba(255,255,255,0.82)" }}>
-            In 30 minutes, we review your store and hand you a clear, prioritized plan to grow. Use it as a Shopify Plus consultation or a broader Shopify ecommerce consultation.
+            Tell us the one thing hurting your store most right now: speed, conversion rate, email, ads, whatever is on your mind. We look into that one thing and send you a Loom walkthrough within 2 business days.
           </p>
         </div>
       </section>
@@ -127,10 +126,10 @@ export default function BookCallPage() {
       <section id="book" style={{ background: C_CREAM, padding: "60px 20px 64px", scrollMarginTop: "100px" }} aria-label="Pick a time to book your call">
         <div className="mx-auto bkc-book-grid" style={{ maxWidth: "1220px" }}>
           <div className="bkc-book-copy">
-            <p className="bkc-label">Free Shopify consultation call</p>
-            <h2 className="bkc-h2" style={{ color: C_DARK }}>Book a Free Shopify Consultation With Growth Experts</h2>
+            <p className="bkc-label">Pick a time</p>
+            <h2 className="bkc-h2" style={{ color: C_DARK }}>What you get after the call</h2>
             <p className="bkc-sub" style={{ color: "rgba(0,0,0,0.72)", maxWidth: 500 }}>
-              In this 30-minute Shopify consultation, we analyze your store, identify growth bottlenecks, and give you a clear roadmap to increase conversions, AOV, and revenue.
+              A Loom video, within 2 business days, on the problem you named. It answers three questions about that one problem. It isn&rsquo;t a review of your whole store.
             </p>
             <div className="bkc-wyg">
               {WHAT_YOU_GET.map((w) => (
@@ -139,10 +138,10 @@ export default function BookCallPage() {
             </div>
             <div className="bkc-who">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden><circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.6" /><path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-              <p>You talk to Shopify experts who have worked across 150+ stores, not a sales rep.</p>
+              <p>You talk to people who have built Shopify stores, not a sales rep. Haseeb on our team replies to every booking, and there is no follow-up sequence.</p>
             </div>
             <div className="bkc-book-chips">
-              <span className="bkc-chip2"><TickIcon /> Free</span>
+              <span className="bkc-chip2"><TickIcon /> Free audit</span>
               <span className="bkc-chip2"><TickIcon /> No obligation</span>
               <span className="bkc-chip2"><TickIcon /> Reschedule anytime</span>
             </div>
@@ -157,7 +156,7 @@ export default function BookCallPage() {
       <section style={{ background: C_WHITE, padding: "60px 20px" }} aria-label="Shopify case studies">
         <div className="mx-auto" style={{ maxWidth: "1320px" }}>
           <h2 className="text-center" style={{ color: C_DARK, fontSize: 40, fontWeight: 700, lineHeight: 1.2, margin: "0 0 24px" }}>
-            Shopify Projects We Have Delivered
+            Stores we have worked on
           </h2>
           <div className="bkc-cs-grid">
             {CASE_STUDIES.map((cs, i) => (
@@ -202,18 +201,18 @@ export default function BookCallPage() {
       {/* ── §6 FAQ (WHITE) ── */}
       <section style={{ background: C_WHITE, fontFamily: "'Poppins', sans-serif" }} aria-label="Questions before you book">
         <div className="mx-auto" style={{ maxWidth: "1320px", padding: "60px 20px 80px" }}>
-          <h2 className="bkc-h2 bkc-h2--center" style={{ color: C_DARK, marginBottom: 36 }}>Shopify Consultation FAQs</h2>
+          <h2 className="bkc-h2 bkc-h2--center" style={{ color: C_DARK, marginBottom: 36 }}>Before you book</h2>
           <div style={{ maxWidth: "820px", margin: "0 auto" }}>
             <BookFaqAccordion faqs={BOOK_FAQS} />
           </div>
           <div style={{ textAlign: "center", marginTop: 40 }}>
-            <Link href="#book" className="bkc-cta-btn">Book My Free Call <ArrowIcon /></Link>
+            <Link href="#book" className="bkc-cta-btn">Book a 30-minute call <ArrowIcon /></Link>
           </div>
         </div>
       </section>
 
       {/* ── Sticky mobile CTA ── */}
-      <Link href="#book" className="bkc-sticky">Book My Free Call <ArrowIcon /></Link>
+      <Link href="#book" className="bkc-sticky">Book a 30-minute call <ArrowIcon /></Link>
 
       {/* ── Page-level CSS ── */}
       <style dangerouslySetInnerHTML={{ __html: `
