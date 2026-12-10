@@ -6,6 +6,7 @@ This repo **is the live site** (https://ecommwizards.com, Next.js + Payload, hos
 - Work on a branch; open a PR; the owner approves before anything merges. Never push to `main`.
 - Before asking for review: `npm run build`, `npm run lint`, `npm run typecheck`; for city/geo pages also `npm run geo:check`.
 - Ask before commits, pushes, merges, deleting pages, or anything outward-facing.
+- **Exception: the scheduled SEO manager (owner decision 10 Dec 2026, Approvals SA-01 on the manager board).** It may open its own PR and merge it without waiting, for the green list only: title and meta description rewrites (including `lib/blog/meta-overrides.ts`), internal links, FAQ additions and small sourced additions to existing pages, schema fixes, alt text, broken-link fixes. Conditions: build, typecheck and geo:check pass and lint adds no new errors; no page template, booking page, redirect, robots/sitemap, new page, deletion or merge (those stay owner-approved); at most 3 page changes a day and 10 in any 7 days; one change per page per 28 days; a live check after Hostinger deploys, and an immediate revert PR if the page is broken. Every change is logged in the tracker Change Log with the before numbers. Board: "Ecomm Wizards SEO Manager board" Google Sheet (seo/STATUS.md section 8).
 
 ## SEO / GEO work
 - **Start here:** [seo/STATUS.md](seo/STATUS.md) has the current state, pending owner inputs, next steps and new-machine setup. Update its sections 1, 3, 4 and 7 at the end of every session.

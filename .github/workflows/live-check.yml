@@ -1,0 +1,76 @@
+name: Live check
+
+# The scheduled SEO manager's eyes on the live site (its own sandbox can't load
+# ecommwizards.com). Three ways in:
+#  - after every push to main: waits for Hostinger's build (~5 min), then checks
+#  - every 3 hours: uptime of the money pages and the booking page
+#  - by hand / by the manager: workflow_dispatch with extra URLs and the text
+#    each must contain, e.g. after a title change
+# A failed run is the signal; the manager reads it with gh api.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      checks:
+        description: 'Extra checks, one per line: <path> | <text that must appear>'
+        required: false
+      wait:
+        description: 'Seconds to wait first (Hostinger builds ~5 min after a merge)'
+        required: false
+        default: '0'
+
+concurrency:
+  group: live-check-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait for the deploy
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then sleep 420; fi
+          if [ -n "${{ inputs.wait }}" ] && [ "${{ inputs.wait }}" != "0" ]; then sleep "${{ inputs.wait }}"; fi
+
+      - name: Check pages
+        env:
+          EXTRA: ${{ inputs.checks }}
+        run: |
+          set -u
+          base="https://ecommwizards.com"
+          # path | text that must appear (case-sensitive, plain text in the HTML)
+          checks="/ | </h1>
+          /book-shopify-consultation | Book a 30-minute
+          /services/shopify-development-agency | Book a 30-minute call
+          /services/shopify-plus-development | </h1>
+          /services/shopify-cro-agency | </h1>
+          /services/ecommerce-seo-agency | </h1>
+          /services/migration | </h1>
+          /services/shopify-development-agency/houston | </h1>
+          /insights | </h1>
+          /sitemap.xml | <urlset
+          /robots.txt | Sitemap"
+          if [ -n "$EXTRA" ]; then checks="$checks
+          $EXTRA"; fi
+          fail=0
+          while IFS= read -r line; do
+            line="$(echo "$line" | sed 's/^ *//')"
+            [ -z "$line" ] && continue
+            path="$(echo "$line" | cut -d'|' -f1 | sed 's/ *$//')"
+            want="$(echo "$line" | cut -d'|' -f2- | sed 's/^ *//')"
+            body="$(mktemp)"
+            code=$(curl -sS -L -o "$body" -w '%{http_code}' -A 'EcommWizardsLiveCheck/1.0' "$base$path?lc=$(date +%s)" || echo 000)
+            if [ "$code" != "200" ]; then
+              echo "::error::$path returned HTTP $code"; fail=1
+            elif ! grep -qF -- "$want" "$body"; then
+              echo "::error::$path is up but does not contain: $want"; fail=1
+            else
+              echo "OK  $path ($code) contains: $want"
+            fi
+          done <<< "$checks"
+          exit $fail

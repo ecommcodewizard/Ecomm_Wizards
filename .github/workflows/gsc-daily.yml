@@ -1,0 +1,59 @@
+name: Search Console daily snapshot
+
+# Feeds the scheduled SEO manager (seo/STATUS.md, "Manager"). Reads Search
+# Console with a read-only service account and commits JSON to the `seo-data`
+# branch, never to main, so it never triggers a Hostinger deploy.
+# 01:23 UTC = 06:23 PKT, off the hour because GitHub delays :00 cron runs.
+
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: gsc-daily
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out the script (main)
+        uses: actions/checkout@v5
+        with:
+          path: site
+
+      - name: Check out the data branch
+        run: |
+          git clone --depth 1 --branch seo-data "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data \
+            || { mkdir data && cd data && git init -q -b seo-data && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"; }
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Snapshot
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: sc-domain:ecommwizards.com
+          GSC_OUT_DIR: data/gsc
+        run: node site/scripts/seo/gsc-daily.mjs
+
+      - name: Commit to seo-data
+        working-directory: data
+        run: |
+          git config user.name  "ecomm-wizards-seo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git commit -q -m "GSC snapshot $(date -u +%Y-%m-%d) [skip ci]"
+          git push -q origin HEAD:seo-data

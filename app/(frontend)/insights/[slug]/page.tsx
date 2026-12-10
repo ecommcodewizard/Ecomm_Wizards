@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import CTASection from "@/components/ui/CTASection";
 import { focalStyle, topicOf } from "@/lib/blog/posts";
 import { getPost, listPosts } from "@/lib/blog/cms";
+import { META_OVERRIDES } from "@/lib/blog/meta-overrides";
 import { faqSubject, metaTitle } from "@/lib/cms/seo";
 import ArticleContent from "@/components/blog/ArticleContent";
 import ArticleFaq from "@/components/blog/ArticleFaq";
@@ -51,11 +52,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // The fallbacks are what the writer would otherwise have to type by hand:
   // metaTitle() adds the brand only when it fits inside 60 characters, where
   // the old template appended it unconditionally.
-  const title = article.seo.title || metaTitle(post.title);
-  const description = article.seo.description || article.summary;
+  // A code-level override (lib/blog/meta-overrides.ts) beats both, so the
+  // scheduled SEO manager can ship a CTR fix without a CMS login.
+  const override = META_OVERRIDES[post.slug];
+  const title = override?.title || article.seo.title || metaTitle(post.title);
+  const description = override?.description || article.seo.description || article.summary;
   // Social cards name the site separately, so the brand suffix is not repeated
   // here; a meta image set on the SEO tab beats the article's own hero.
-  const socialTitle = article.seo.title || post.title;
+  const socialTitle = override?.title || article.seo.title || post.title;
   const image = article.seo.imageUrl ?? post.image;
 
   return {
