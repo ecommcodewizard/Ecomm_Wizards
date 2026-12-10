@@ -57,6 +57,7 @@
 2c. Re-check the Ahrefs GSC import (reconnected 10 Dec); when data flows, set up the daily manager report (gsc-* tools cost 0 API units), website bookings first.
 3. When item 3.2 arrives: diagnose the not-indexed real pages.
 3b. ~~Booking page wording~~ done (#246, #248). City template and homepage card done (#250). Left: "Book a Free Call" (CTABar), FAQ answers that say "discovery call" and three body sentences with "book a free consultation" (ERP closing line, reviews subheading, one FAQ answer) — next copy pass.
+3d. **10 Dec GSC (28 days to ~8 Dec): 29 clicks, 45.7K impressions, avg pos 45.5.** Google had not recrawled the two 301'd blog URLs since 18 Nov (old Plus post: 3,455 impr at p27 last 7 days; Plus service page p71.7) → indexing requested on both 10 Dec. Re-check ~17 Dec. Next cannibalisation candidate: `/insights/best-seo-agency-for-ecommerce` (1,762 impr/7d, p32.8) vs `/services/ecommerce-seo-agency` ("ecommerce seo agency" 1,486 impr/28d at p52.6) — merge needs owner approval. Near page 1: "shopify agency" 351 impr p18.3, "shopify plus consultants" 353 p21.3.
 3c. ~5–12 Jan: GSC check of the Plus/CRO merge (Change Log) and first 4-week read of the booking-page change.
 4. Then follow the site plan roadmap (section K) and the audit [ACTION-PLAN.md](reports/ecommwizards.com-audit/ACTION-PLAN.md); weekly rhythm in plan section J.
 
