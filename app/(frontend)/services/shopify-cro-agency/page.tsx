@@ -1030,7 +1030,7 @@ Most brands try to run CRO themselves with a cheap tool and no strategy. A Shopi
                 className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Discovery Call</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
               </Link>
             </span>
@@ -1147,7 +1147,7 @@ Most brands try to run CRO themselves with a cheap tool and no strategy. A Shopi
                 className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Discovery Call</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
               </Link>
             </span>

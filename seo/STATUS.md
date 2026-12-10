@@ -1,10 +1,10 @@
 # SEO + GEO work — current status & how to resume
 *Read this first in any new session or on any machine. Update it at the end of every working session.*
-**Last updated:** 1 Dec 2026 · **Owner:** Mateen (GitHub `ecommcodewizard`) · **Operator:** Claude Code
+**Last updated:** 10 Dec 2026 · **Owner:** Mateen (GitHub `ecommcodewizard`) · **Operator:** Claude Code
 
 ---
 
-## 1. Where we are (1 Dec 2026)
+## 1. Where we are (10 Dec 2026)
 | Item | Status |
 |---|---|
 | Master rulebook | [MASTER-SEO-GEO-PLAN.md](MASTER-SEO-GEO-PLAN.md) — copied from the owner's file |
@@ -12,9 +12,10 @@
 | Tracker | [SEO-GEO-Site-Tracker.xlsx](SEO-GEO-Site-Tracker.xlsx) — intake filled, Weekly Bookings tab, Nov KPIs, Change Log |
 | PR #224 (plan + tracker) | **Merged** to `main` |
 | PRs #225, #227, #231–#238 | **All merged and live** (verified on the live site 1 Dec): booking-path fixes, branded 404 (catch-all route, #236), Plus/CRO blog posts merged into service pages + 301s (#234), 150+ Plus stores (#235), booking `?intent=` button tag in /admin/bookings (#237), admin times in PKT (#238) |
+| PRs #240–#248 | **All merged.** #242 profile pack + pitch drafts, #243 migration "150+ stores built", #244 llms.txt lists the guides, #245 day-0 KPIs + AI-features baseline, #246 booking page = one offer (30-min call + free Loom audit, live 10 Dec), #247 Link Intersect, #248 "Book a 30-minute call" on 39 service-page buttons; #248 missed 7 "Book a Free Discovery Call" buttons on the development hub and CRO page (fixed in the 10 Dec status PR) |
 | Day-0 audit | Done: health **66/100** → [reports/ecommwizards.com-audit/](reports/ecommwizards.com-audit/) (FULL-AUDIT-REPORT, ACTION-PLAN, findings, screenshots, HTML report) |
 | Ahrefs baseline | Done: DR 15, 888 ref. domains (~850 spam since May 2026), 0 organic keywords est. → [baseline/ahrefs-2026-11-16.md](baseline/ahrefs-2026-11-16.md) |
-| GSC | **Direct access since 1 Dec** (mateen.asghar.14@gmail.com, Full). 168/179 sitemap URLs indexed; 32K impr / 50 clicks / avg. pos. 55 over 3 months; no manual actions. See plan A.5. Ahrefs GSC Insights import stalled since ~8 Jul; re-authorised 1 Dec |
+| GSC | **Direct access since 1 Dec** (mateen.asghar.14@gmail.com, Full). 168/179 sitemap URLs indexed; 32K impr / 50 clicks / avg. pos. 55 over 3 months; no manual actions. See plan A.5. Ahrefs GSC Insights import stalled since ~8 Jul; owner reconnected Google in Ahrefs (Ownership verification, mateen.ecommwizards@gmail.com) 10 Dec 16:10 PKT — API still returned "no GSC data" right after; recheck scheduled. Ahrefs is the chosen data route for the daily report (not Porter) |
 | Disavow | **Uploaded to Google 1 Dec 03:00 PKT: 884 domains** on the new URL-prefix property `https://ecommwizards.com/` (disavow tool rejects domain properties; added by mateen.ecommwizards@gmail.com, auto-verified by DNS). 4 domains still in `disavow/review.txt`. Re-check DR/ref. domains early Jan |
 | GTM | Version 7 published 1 Dec: GA4 event tag + trigger for cta_click, contact_click, lead_submit, cal_view (6 data-layer variables) |
 | GA4 | Property G-GQPC42CFFW is owned by another Google account; Haseeb to grant Admin to both Mateen accounts. Then: key events, Realtime check, GSC/Ads links |
@@ -30,10 +31,12 @@
 - Markets: US, UK, Canada, Australia. Bookings today: 3–10/week.
 - Risky tactics (Master Plan §2): **none approved**.
 - **2 Dec 2026:** no public Shopify Partner Directory listing; partner account unknown (ask Haseeb). App partnerships: **Klaviyo, Recharge, Rebuy** (none of their directories list us yet). Toronto office is real and staffed; team also in the US (founder), Ukraine and Malaysia. Homepage hidden testimonials: **keep**. "Award-Winning": real award (name pending). Directory profiles on Clutch/DesignRush/GoodFirms/Sortlist: yes, later.
+- **10 Dec 2026:** also app partners with **Nosto, Okendo, Gorgias**. Recharge listing: not now (all directory listings and listicle pitches parked). Banned booking-button wording: change it (done, #248). Daily report data: via **Ahrefs** GSC Insights.
 
 ## 3. Waiting on the owner
 1. ~~Ahrefs export, PR #232/#233 merges, disavow upload~~ all done 1 Dec.
 2. ★ Search Console → Pages → filter "Sitemap: sitemap.xml" → export the **not-indexed** list (why only 120 pages are indexed).
+3a. Optional: delete the old red "Deploy to production" runs (Sep 5–17) in GitHub Actions; the workflow file no longer exists, so they are harmless.
 3. ★ Real **Cal.com** booking link (one place now: `CAL_LINK` in `lib/cal.ts`).
 3b. ★ Exact **Shopify partner tier** name (site currently mixes "Plus Partner", "Plus Certified", "Platinum Partner") — needed before making the wording consistent.
 3c. PR #227 merged — after deploy: purge Hostinger CDN, add GTM tags for the new events, one test booking, resubmit sitemap in GSC (steps in the PR).
@@ -51,9 +54,10 @@
 1b. ~~Booking-path UX~~ → **PR #233**. Still open from that list: real `/reviews` content, contact details, Organization contactPoint + fuller sameAs (all need owner inputs). Sitemap lastmod skipped on purpose (see `app/sitemap.ts`).
 2. ~~Disavow rebuild~~ → PR #232. Decide the 4 domains in `disavow/review.txt`.
 2b. ~~Blog merges~~ live (#234). Compare service-page positions for "shopify plus agency" (was 77.6) and "shopify cro agency" (was 69.3) in GSC after 4–6 weeks (Change Log row). Next cannibalisation pairs: plan P1 map (development-agency vs store-development vs 2-0, store-audit vs free audit, cro vs a-b-testing).
-2c. 2 Dec: re-check the Ahrefs GSC import; if data is flowing, start the daily manager report.
+2c. Re-check the Ahrefs GSC import (reconnected 10 Dec); when data flows, set up the daily manager report (gsc-* tools cost 0 API units), website bookings first.
 3. When item 3.2 arrives: diagnose the not-indexed real pages.
-3b. Booking page title still says "Free Shopify Strategy Consultation" (Copy Standard v2 §8.4 bans it) — propose wording.
+3b. ~~Booking page wording~~ done (#246, #248). Left on purpose: "Book a Free Call" (CTABar), the city-page template's "Book a Free Discovery Call" (`components/sections/geo/ServicePageTemplate.tsx`, needs owner OK + drift compare), homepage card "Get a Free Strategy" (links to the CRO page, not booking: label promises something the click does not give), FAQ answers that say "discovery call" and three body sentences with "book a free consultation" (ERP closing line, reviews subheading, one FAQ answer) — next copy pass.
+3c. ~5–12 Jan: GSC check of the Plus/CRO merge (Change Log) and first 4-week read of the booking-page change.
 4. Then follow the site plan roadmap (section K) and the audit [ACTION-PLAN.md](reports/ecommwizards.com-audit/ACTION-PLAN.md); weekly rhythm in plan section J.
 
 ---
@@ -80,4 +84,5 @@
 | 2026-12-01 (2) | GTM v7 published (site events → GA4). Full Ahrefs export → disavow rebuilt to 884 domains (PR #232). Booking-path fixes PR #233. Blog/service cannibalisation confirmed in GSC; merge awaits owner approval. GA4 access pending Haseeb. |
 | 2026-12-01 (3) | Merged & verified live: #234 blog→service merges + 301s, #235 150+, #236 404 fix (catch-all; #233's not-found.tsx alone didn't render with two root layouts), #237 booking button tag, #238 admin PKT. Disavow uploaded (884 domains) via new URL-prefix property. Test bookings confirm capture; website is one of several booking sources. Lesson: owner merges fast — never push follow-up commits to an open PR after saying it's ready; open a new PR. |
 | 2026-12-02 | Quick-wins pass: titles already right, pages sit at 50–78 → authority problem; internal links PR #240 (merged). Payload: Plus/CRO posts set to Draft, theme post links to theme service. Earned links started: SERPs dominated by agency listicles; no profiles on Shopify Partner Directory, Clutch, DesignRush, GoodFirms, Klaviyo/Recharge/Rebuy directories. Profile pack + pitch drafts. Flag: "Shopify Platinum Partner" claim vs no directory listing. |
+| 2026-12-10 | Ahrefs units reset → Link Intersect vs 5 agencies: 55 gap domains (PR #247); app directories are the biggest group (Recharge 5/5). Owner: Nosto/Okendo/Gorgias partners; listings parked. Booking page one-offer rewrite (#246) and 39 button labels (#248) merged; booking page verified live. Old red GitHub Actions runs explained (deleted workflow). Owner reconnected Google in Ahrefs; GSC data not flowing yet. |
 | 2026-11-17 | PR #227 opened: booking/lead attribution + tracking, sitemap blog + lastmod, blog schema fixes. Tested: typecheck, build, geo:check 5/5, local smoke test, headless-browser check of first touch + cta_click. `npm ci` run locally (node_modules now installed). |
