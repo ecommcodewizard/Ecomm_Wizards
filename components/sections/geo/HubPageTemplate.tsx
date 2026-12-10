@@ -24,6 +24,7 @@ import ObjectionBlock from "./ObjectionBlock";
 import FAQBlock from "./FAQBlock";
 import ConversionBlock from "./ConversionBlock";
 import DevSlotNote from "./DevSlotNote";
+import type { ReactNode } from "react";
 
 // The hub spine (Page Specification v2.0 section 2.1), rendered in order from a
 // typed content object. Every prose slot is filled by a human in
@@ -41,7 +42,10 @@ import DevSlotNote from "./DevSlotNote";
 // same trail Breadcrumbs renders), FAQPage (inside FAQBlock, from the same
 // array it renders). Nothing else.
 
-export default function HubPageTemplate({ page }: { page: HubPage }) {
+// beforeFaq: an optional page-specific section rendered between Objections and
+// FAQ (used by /services/ecommerce-seo-agency for the merged "how to judge an
+// agency" block). Hubs that do not pass it render exactly as before.
+export default function HubPageTemplate({ page, beforeFaq }: { page: HubPage; beforeFaq?: ReactNode }) {
   // A page marked published that still has unfilled slots throws here, which
   // fails `next build`. That is the intended mechanical publish gate.
   assertPublishable(page);
@@ -109,6 +113,8 @@ export default function HubPageTemplate({ page }: { page: HubPage }) {
       )}
 
       <ObjectionBlock heading={page.objectionsHeading} objections={page.objections} />
+
+      {beforeFaq}
 
       {/* Default is the plain label on every hub, by the owner's call. A page
           can still override it via faqHeading where it earns something better. */}
