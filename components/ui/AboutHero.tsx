@@ -48,7 +48,7 @@ export default function AboutHero() {
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-black text-white transition-all hover:bg-white hover:text-black px-7 py-3.5"
                   style={{ fontFamily: "var(--font-sans)", fontSize: "16px", fontWeight: 600 }}
                 >
-                  Book a Free Consultation →
+                  Book a 30-minute call →
                 </Link>
               </span>
             </div>

@@ -257,7 +257,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
         question: "What does a Shopify agency do, and how do we get started?",
         answer:
           "A Shopify agency plans, designs, builds, and grows your store, then supports it over time. Getting started with us is simple: book a free consultation or request a free audit, and we will scope the work and send a fixed-price plan.",
-        link: { label: "Book a free consultation", href: "/book-shopify-consultation" },
+        link: { label: "Book a 30-minute call", href: "/book-shopify-consultation" },
       },
       {
         question: "How will we communicate during the project?",

@@ -405,7 +405,7 @@ export default function ERPPage() {
                 href={CONSULT}
                 className="cta-pill-invert inline-flex items-center gap-3 rounded-full border px-7 py-3 text-[15px] sm:text-base transition"
               >
-                Book a Free Consultation
+                Book a 30-minute call
                 <span aria-hidden className="text-lg leading-none">→</span>
               </a>
               <a
@@ -550,7 +550,7 @@ export default function ERPPage() {
                 className="cta-pill mt-9 inline-flex items-center gap-3 rounded-full px-7 py-3 text-[15px] sm:text-base text-white"
                 style={{ background: "#0a0a0a" }}
               >
-                Book a Free Consultation
+                Book a 30-minute call
                 <span aria-hidden className="text-lg leading-none">→</span>
               </a>
             </div>
@@ -609,7 +609,7 @@ export default function ERPPage() {
               className="cta-pill inline-flex items-center gap-3 rounded-full px-7 py-3 text-[15px] sm:text-base text-white"
               style={{ background: "#0a0a0a" }}
             >
-              Book a Free Consultation
+              Book a 30-minute call
               <span aria-hidden className="text-lg leading-none">→</span>
             </a>
           </div>
@@ -647,7 +647,7 @@ export default function ERPPage() {
               href={CONSULT}
               className="cta-pill-invert inline-flex items-center gap-3 rounded-full border px-7 py-3 text-[15px] sm:text-base transition"
             >
-              Book a Free Consultation
+              Book a 30-minute call
               <span aria-hidden className="text-lg leading-none">→</span>
             </a>
           </div>
@@ -725,7 +725,7 @@ export default function ERPPage() {
               className="cta-pill inline-flex items-center gap-3 rounded-full px-7 py-3 text-[15px] sm:text-base text-white"
               style={{ background: "#0a0a0a" }}
             >
-              Book a Free Consultation
+              Book a 30-minute call
               <span aria-hidden className="text-lg leading-none">→</span>
             </a>
           </div>
@@ -773,7 +773,7 @@ export default function ERPPage() {
                   href={CONSULT}
                   className="erp-link mt-6 inline-flex items-center gap-2 text-[#1e293b] text-[15px] sm:text-base font-semibold hover:underline underline-offset-4"
                 >
-                  Book a Free Consultation
+                  Book a 30-minute call
                   <span aria-hidden className="text-lg leading-none">→</span>
                 </a>
               </div>

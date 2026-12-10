@@ -314,10 +314,10 @@ export default function ShopifyAppDevelopmentPage() {
               </p>
 
               <a
-                href="/contact-shopify-agency"
+                href="/book-shopify-consultation"
                 className="cta-pill-solid sad-about-cta inline-flex items-center gap-3 rounded-full border px-7 py-3.5 text-[15px] sm:text-base transition"
               >
-                Schedule a Free Consultation
+                Book a 30-minute call
                 <span aria-hidden className="text-lg leading-none">→</span>
               </a>
             </div>

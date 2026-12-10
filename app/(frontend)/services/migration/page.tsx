@@ -247,7 +247,7 @@ const FIX_CARDS = [
   {
     title: "Talk to a Migration Specialist",
     body: "Have questions about timelines, costs, or what happens to your SEO? Our Shopify Plus migration experts are ready to map out your entire migration and give you a clear plan with no obligations and no generic sales pitch.",
-    cta: { label: "Book a Strategy Call", href: "/book-shopify-consultation" },
+    cta: { label: "Book a 30-minute call", href: "/book-shopify-consultation" },
     img: "/images/contact_1024x1024.webp",
   },
 ];
@@ -391,7 +391,7 @@ export default function Page() {
 
             <div className="mig-hero-ctas">
               <Link href={CONSULT_URL} className="mig-cta-outline">
-                <span>Book a Free Consultation</span>
+                <span>Book a 30-minute call</span>
                 <Arrow />
               </Link>
               <Link href={AUDIT_URL} className="mig-hero-text-link">
