@@ -317,8 +317,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             <div className="ar-help">
               <span className="ar-help-label">{topic.label}</span>
               <p className="ar-help-title">Want us to do this for your store?</p>
-              <p className="ar-help-text">Book a free call and we&apos;ll look at your store together.</p>
-              <Link href="/book-shopify-consultation" className="ar-help-btn">Book a free call</Link>
+              <p className="ar-help-text">Book a 30-minute call and we&apos;ll look at your store together.</p>
+              <Link href="/book-shopify-consultation" className="ar-help-btn">Book a 30-minute call</Link>
               <Link href={topic.service.href} className="ar-help-link">
                 See our {topic.service.label}&nbsp;service&nbsp;<span aria-hidden="true">→</span>
               </Link>
@@ -376,7 +376,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       <CTASection
         heading="Want this done on your store?"
-        subheading="Book a free call. We'll look at your store and tell you what we'd fix first."
+        subheading="Book a 30-minute call. We'll look at your store and tell you what we'd fix first."
         background="#000"
         primaryWhite
         secondaryGradient

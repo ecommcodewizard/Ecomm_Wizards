@@ -57,7 +57,7 @@ export default function Q4Page() {
 
       <CTASection
         heading="Don't Leave Q4 to Chance"
-        subheading="Book your Q4 strategy session now and give your store the best shot at a record-breaking quarter."
+        subheading="Book a 30-minute call now and give your store the best shot at a record-breaking quarter."
         primaryLabel="Start Q4 Preparation"
         primaryHref="/book-shopify-consultation"
       />

@@ -21,7 +21,7 @@ export default function CTASection({
   subheading = "We'll show you exactly where you're losing revenue and how to fix it. Free audit, no commitment.",
   primaryLabel = "Get a Free Audit",
   primaryHref = "/free-shopify-store-audit",
-  secondaryLabel = "Book a Call",
+  secondaryLabel = "Book a 30-minute call",
   secondaryHref = "/book-shopify-consultation",
   background = "var(--color-secondary)",
   primaryWhite,

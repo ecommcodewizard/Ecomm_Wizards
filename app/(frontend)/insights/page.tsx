@@ -70,7 +70,7 @@ export default async function BlogPage() {
       </section>
       <CTASection
         heading="Want this done on your store?"
-        subheading="Book a free call. We'll look at your store and tell you what we'd fix first."
+        subheading="Book a 30-minute call. We'll look at your store and tell you what we'd fix first."
         background="#000"
         primaryWhite
         secondaryGradient

@@ -92,7 +92,7 @@ const AUDIT_FAQS = [
   },
   {
     q: "How fast will I get results?",
-    a: "3-5 business days. We deliver your complete Shopify conversion audit with prototypes, recommendations, and a 30-minute strategy session, faster than most agencies take to schedule a kickoff call.",
+    a: "3-5 business days. We deliver your complete Shopify conversion audit with prototypes, recommendations, and a 30-minute call to walk through it, faster than most agencies take to schedule a kickoff call.",
   },
   {
     q: "What if the audit doesn't deliver?",

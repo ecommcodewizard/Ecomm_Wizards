@@ -140,7 +140,7 @@ const TESTIMONIAL_CARDS = [
 const TEST_DRIVE_STEPS = [
   {
     title: "Strategy Sprint:",
-    desc: " Ecomm Wizards runs a focused strategy session to identify your single highest impact test. We define the success metric, set guardrails, and align on what \"winning\" looks like before a single pixel moves. This is Shopify A/B testing done with intent, not random experiments thrown at the wall.",
+    desc: " Ecomm Wizards runs a focused planning call to identify your single highest impact test. We define the success metric, set guardrails, and align on what \"winning\" looks like before a single pixel moves. This is Shopify A/B testing done with intent, not random experiments thrown at the wall.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-6 w-6">
         <path d="M9 18h6M10 21h4" strokeLinecap="round" />

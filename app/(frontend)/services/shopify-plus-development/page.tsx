@@ -635,7 +635,7 @@ export default function Page() {
               {[
                 "Direct access to your project manager and lead developer.",
                 "Kick-off questionnaire sent within 2 hours of signing.",
-                "Discovery call booked within 24 hours of signing.",
+                "Kickoff call booked within 24 hours of signing.",
                 "Active development kicks off within 5 business days.",
               ].map((item) => (
                 <div key={item} style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
