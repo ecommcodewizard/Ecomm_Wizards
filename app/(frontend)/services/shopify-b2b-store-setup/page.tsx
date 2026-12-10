@@ -272,7 +272,7 @@ const FAQS = [
   },
   {
     q: "How long does a Shopify B2B setup take?",
-    a: "Our standard Shopify B2B implementation runs four to six weeks for a full build. Simpler setups with fewer integrations can launch faster. More complex builds involving ERP integration, headless development, or large buyer catalogs take longer. We scope the exact timeline during your discovery call before any work begins.",
+    a: "Our standard Shopify B2B implementation runs four to six weeks for a full build. Simpler setups with fewer integrations can launch faster. More complex builds involving ERP integration, headless development, or large buyer catalogs take longer. We scope the exact timeline during your 30-minute call before any work begins.",
   },
   {
     q: "What net payment terms can you configure on Shopify B2B?",

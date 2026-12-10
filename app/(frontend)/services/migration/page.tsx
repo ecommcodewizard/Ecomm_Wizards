@@ -193,7 +193,7 @@ const FAQS = [
     // contradicting the Shopify Plus page, which quotes eight to fourteen weeks
     // for an enterprise replatform. Both were true of different projects and
     // read as a contradiction when each page stated only its own number.
-    a: "Most migrations run two to six weeks depending on catalog size, custom features, and integrations. A full replatform from Magento, WooCommerce, or BigCommerce onto Shopify Plus runs longer, typically eight to fourteen weeks, because of the integration and B2B work involved. We scope the exact timeline on your discovery call and give you a clear plan before any work begins.",
+    a: "Most migrations run two to six weeks depending on catalog size, custom features, and integrations. A full replatform from Magento, WooCommerce, or BigCommerce onto Shopify Plus runs longer, typically eight to fourteen weeks, because of the integration and B2B work involved. We scope the exact timeline on your 30-minute call and give you a clear plan before any work begins.",
   },
   {
     q: "Will my store go down during the migration?",

@@ -396,7 +396,7 @@ const SDA_FAQS = [
   },
   {
     q: "How do we get started?",
-    a: "The first step is a free Discovery Call. We spend 30 minutes on your current store, your goals, and what you need built. From there we produce a written Scope of Work with the full cost and timeline, usually within 48 hours. Most clients move from the Discovery Call to a signed project within one week. From sign-off to go-live, most Shopify development projects complete within six weeks.",
+    a: "The first step is a free 30-minute call covering your current store, your goals, and what you need built. From there we produce a written Scope of Work with the full cost and timeline, usually within 48 hours. Most clients move from that call to a signed project within one week. From sign-off to go-live, most Shopify development projects complete within six weeks.",
   },
 ];
 

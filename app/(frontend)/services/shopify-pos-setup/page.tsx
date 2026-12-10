@@ -243,7 +243,7 @@ const FAQS = [
   },
   {
     q: "How long does a Shopify POS setup take?",
-    a: "A single-location Shopify POS setup typically takes one to two weeks depending on data volume and hardware requirements. Multi-location rollouts across five or more sites are scoped with a dedicated timeline during your discovery call. We provide a clear schedule before any work begins.",
+    a: "A single-location Shopify POS setup typically takes one to two weeks depending on data volume and hardware requirements. Multi-location rollouts across five or more sites are scoped with a dedicated timeline during your 30-minute call. We provide a clear schedule before any work begins.",
   },
   {
     q: "Can you set up Shopify POS for multiple locations?",
@@ -255,7 +255,7 @@ const FAQS = [
   },
   {
     q: "What is Shopify POS Pro and do I need it?",
-    a: "Shopify POS Pro is the advanced plan that includes unlimited staff registers, detailed analytics, smart inventory management, and advanced checkout customizations. It is recommended for any retail business with more than one location or a team of more than two staff members. We help you determine the right plan during your discovery call.",
+    a: "Shopify POS Pro is the advanced plan that includes unlimited staff registers, detailed analytics, smart inventory management, and advanced checkout customizations. It is recommended for any retail business with more than one location or a team of more than two staff members. We help you determine the right plan during your 30-minute call.",
   },
   {
     q: "How much does a Shopify POS setup service cost?",

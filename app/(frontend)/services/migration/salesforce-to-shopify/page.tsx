@@ -60,7 +60,7 @@ const FAQS = [
   },
   {
     q: "How long does a Salesforce to Shopify migration take?",
-    a: "Most Salesforce Commerce Cloud migrations run sixty to ninety days depending on catalog size, custom cartridges, and the integrations you rely on. We scope the exact timeline on your discovery call and hand you a clear plan before any work starts.",
+    a: "Most Salesforce Commerce Cloud migrations run sixty to ninety days depending on catalog size, custom cartridges, and the integrations you rely on. We scope the exact timeline on your 30-minute call and hand you a clear plan before any work starts.",
   },
   {
     q: "Will my Salesforce store go down during the migration?",

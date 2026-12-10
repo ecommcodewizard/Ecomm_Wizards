@@ -26,7 +26,7 @@ export default function Page() {
 
       <CTASection
         heading="Ready to Join Our Happy Clients?"
-        subheading="Book a free consultation and take the first step towards a high-converting Shopify store."
+        subheading="Book a 30-minute call and take the first step towards a high-converting Shopify store."
       />
     </>
   );

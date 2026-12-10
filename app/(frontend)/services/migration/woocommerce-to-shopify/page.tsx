@@ -59,7 +59,7 @@ const FAQS = [
   },
   {
     q: "How long does a WooCommerce to Shopify migration take?",
-    a: "Most WooCommerce migrations run two to six weeks depending on catalog size, custom functionality, and the plugins you rely on. We scope the exact timeline on your discovery call and hand you a clear plan before any work starts.",
+    a: "Most WooCommerce migrations run two to six weeks depending on catalog size, custom functionality, and the plugins you rely on. We scope the exact timeline on your 30-minute call and hand you a clear plan before any work starts.",
   },
   {
     q: "Will my WooCommerce store go down during the migration?",

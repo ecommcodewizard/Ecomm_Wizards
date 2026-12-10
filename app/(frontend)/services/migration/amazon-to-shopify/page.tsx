@@ -63,7 +63,7 @@ const FAQS = [
   },
   {
     q: "How long does an Amazon to Shopify migration take?",
-    a: "Most builds run four to eight weeks depending on catalog size, the apps you need, and how much custom design you want. We scope the exact timeline on your discovery call and hand you a clear plan before any work starts.",
+    a: "Most builds run four to eight weeks depending on catalog size, the apps you need, and how much custom design you want. We scope the exact timeline on your 30-minute call and hand you a clear plan before any work starts.",
   },
   {
     q: "Can you move my Amazon product data and reviews to Shopify?",

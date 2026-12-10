@@ -54,7 +54,7 @@ export default function CTABar() {
             alignItems: "center",
           }}
         >
-          Book a Free Call
+          Book a 30-minute call
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/arrow vector.png" alt="" width={16} height={16} style={{ marginLeft: 8 }} />
         </a>

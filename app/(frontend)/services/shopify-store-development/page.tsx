@@ -803,7 +803,7 @@ export default function ShopifyStoreDevelopmentPage() {
                   href="/book-shopify-consultation"
                   className="ssd-who-cta"
                 >
-                  <span className="ssd-who-cta-label">Book a Free Call Now</span>
+                  <span className="ssd-who-cta-label">Book a 30-minute call</span>
                   <svg className="ssd-who-cta-arrow" width="18" height="13" viewBox="0 0 15 10.55" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0 5.275H15M15 5.275L9.5 0M15 5.275L9.5 10.55" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
