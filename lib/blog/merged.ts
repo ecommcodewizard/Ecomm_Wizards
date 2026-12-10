@@ -10,4 +10,7 @@
 export const MERGED_POSTS: Record<string, string> = {
   "shopify-plus-development-agency": "/services/shopify-plus-development",
   "shopify-cro-agency": "/services/shopify-cro-agency",
+  // 10 Dec 2026, owner-approved: the post held all of "ecommerce seo agency"
+  // (1,465 impressions in 28 days, p52.7) while the service page had 40.
+  "best-seo-agency-for-ecommerce": "/services/ecommerce-seo-agency",
 };
