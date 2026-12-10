@@ -484,7 +484,7 @@ export default function Page() {
                   className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                   style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
                 >
-                  <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Discovery Call</span>
+                  <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                   <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
                 </Link>
               </span>
@@ -606,7 +606,7 @@ export default function Page() {
               From custom Shopify theme development and Shopify Plus builds to platform migrations and <Link href="/services/shopify-speed-optimization" style={{ color: "#1F7A45", textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 600 }}>performance work</Link>. We cover every Shopify web development need your store has. All in-house. All fixed price.
             </p>
             <Link href="#book-a-call" className="std-cta-sol mt-8">
-              Book a Free Discovery Call
+              Book a 30-minute call
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden>
                 <path d="M0 5H14M14 5L9 0M14 5L9 10" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -775,7 +775,7 @@ export default function Page() {
                 className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Discovery Call</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
               </Link>
             </span>
@@ -986,7 +986,7 @@ export default function Page() {
                 className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Discovery Call</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
               </Link>
             </span>
@@ -1076,11 +1076,11 @@ export default function Page() {
       </section>
 
       {/* ── §14 Book a Call (CREAM) — on-page conversion, every LP CTA lands here ── */}
-      <section id="book-a-call" style={{ background: C_CREAM, padding: "60px 20px 64px", scrollMarginTop: "90px" }} aria-label="Book your free Shopify development discovery call">
+      <section id="book-a-call" style={{ background: C_CREAM, padding: "60px 20px 64px", scrollMarginTop: "90px" }} aria-label="Book a 30-minute Shopify development call">
         <div className="mx-auto sda-book-grid" style={{ maxWidth: "1220px" }}>
           <div>
-            <p className="sda-book-label">Free Discovery Call</p>
-            <h2 className="sda-book-h2" style={{ color: C_DARK }}>Book Your Free Shopify Development Discovery Call</h2>
+            <p className="sda-book-label">30-minute call</p>
+            <h2 className="sda-book-h2" style={{ color: C_DARK }}>Book a 30-minute Shopify development call</h2>
             <p className="sda-book-sub" style={{ color: "rgba(0,0,0,0.72)", maxWidth: 500 }}>
               Pick a time below and talk through your build with a senior Shopify developer. On the call we scope your project, then send a fixed price and timeline in writing within 48 hours.
             </p>
@@ -1234,7 +1234,7 @@ export default function Page() {
           Black disc + brand-gradient ring reads on all three section
           backgrounds (dark, white, cream). Links to the on-page booking
           section; rotation pauses for prefers-reduced-motion. */}
-      <a href="#book-a-call" className="sda-spin-cta" aria-label="Book a free discovery call">
+      <a href="#book-a-call" className="sda-spin-cta" aria-label="Book a 30-minute call">
         <span className="sda-spin-cta-disc">
           <svg className="sda-spin-cta-text" viewBox="0 0 100 100" aria-hidden>
             <defs>
