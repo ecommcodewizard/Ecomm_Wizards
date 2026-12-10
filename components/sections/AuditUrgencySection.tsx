@@ -53,7 +53,7 @@ export default function AuditUrgencySection() {
     "Deep-dive analysis of your chosen page (Homepage, Product, Collection, Cart – you decide).",
     "3-5 high-impact fixes rooted in real customer behavior data and heatmap analysis.",
     "Interactive Figma prototype of the top revenue-boosting redesign.",
-    "30-minute strategy session with one of our Shopify experts.",
+    "30-minute call with one of our Shopify experts to walk through the fixes.",
     "Zero obligation, zero risk. No credit card, no strings attached.",
   ];
   const features = [
