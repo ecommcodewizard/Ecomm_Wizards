@@ -296,7 +296,7 @@ export const SHOPIFY_DEV_MINNEAPOLIS: GeoPage = {
         covers: ["Tax and product setup", "Markets and shipping", "Integrations", "Apps and cleanup"],
         imageAlt: "A catalog of apparel and protective equipment we rebuilt for Everlast",
         caseSlug: "everlast-shopify-plus-sports-redesign",
-        cta: { label: "Explore Shopify setup", href: "/services/shopify-store-setup" },
+        cta: { label: "Explore app setup", href: "/services/shopify-app-setup-and-app-optimization" },
       },
       {
         label: "Migration",
