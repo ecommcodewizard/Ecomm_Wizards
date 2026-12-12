@@ -25,7 +25,7 @@ export const SHOPIFY_DEV_DALLAS: ServiceGeoPage = {
   faqKeywords: ["dallas shopify agency", "shopify expert dallas"],
   metaTitle: "Shopify Agency Dallas | Shopify Experts for Builds and B2B",
   metaDescription:
-    "The Shopify agency Dallas brands hire to sell retail and wholesale from one store: custom builds, Shopify Plus B2B, design and migrations. Fixed price, live in ~6 weeks.",
+    "The Shopify agency Dallas brands hire to sell retail and wholesale from one store: custom builds, Plus B2B, design, migrations. Fixed price, live ~6 weeks.",
   shortTitle: "Shopify Agency Dallas",
   serviceType: "Shopify development",
 
