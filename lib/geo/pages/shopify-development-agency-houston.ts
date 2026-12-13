@@ -24,7 +24,7 @@ export const SHOPIFY_DEV_HOUSTON: ServiceGeoPage = {
   faqKeywords: ["shopify expert houston", "houston shopify expert developer"],
   metaTitle: "Shopify Agency Houston | Shopify Experts for Industrial and B2B",
   metaDescription:
-    "The Shopify agency Houston suppliers hire for B2B stores: big catalogs, quote requests, account pricing and ERP links, built by Shopify experts at a fixed price.",
+    "The Shopify agency Houston suppliers hire for B2B stores: big catalogs, quote requests, account pricing, ERP links. Built by Shopify experts, fixed price.",
   shortTitle: "Shopify Agency Houston",
   serviceType: "Shopify development",
 
