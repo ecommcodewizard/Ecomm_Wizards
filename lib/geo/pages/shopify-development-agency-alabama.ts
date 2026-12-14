@@ -26,7 +26,7 @@ export const SHOPIFY_DEV_ALABAMA: ServiceGeoPage = {
   faqKeywords: ["alabama shopify agency"],
   metaTitle: "Shopify Agency Alabama | Stores That Sell Nationwide",
   metaDescription:
-    "The Shopify agency Alabama brands hire for stores that sell across the country: custom themes, Shopify Plus, wholesale and migrations, at a fixed price agreed upfront.",
+    "The Shopify agency Alabama brands hire for stores that sell nationwide: custom themes, Shopify Plus, wholesale, migrations. Fixed price, agreed upfront.",
   shortTitle: "Shopify Agency Alabama",
   serviceType: "Shopify development",
 
