@@ -36,6 +36,7 @@ Key facts:
 - [Ecommerce Agency](${SITE_URL}/services/ecommerce-agency): Full-service ecommerce agency for brands turning over $1M to $50M. Builds, replatforms and rescues on Shopify at a fixed price.
 - [Ecommerce SEO Agency](${SITE_URL}/services/ecommerce-seo-agency): Ecommerce SEO for $1M to $50M catalogs: crawl budget, faceted navigation, duplicate variant URLs and index bloat.
 - [Ecommerce Marketing Agency](${SITE_URL}/services/ecommerce-marketing-agency): For brands with a funnel that already works: finds the step that's leaking, fixes it, and shows what it moved.
+- [Ecommerce Email Marketing Agency](${SITE_URL}/services/ecommerce-email-marketing-agency): Email and SMS marketing for Shopify brands: lifecycle flows, campaigns, segments and deliverability, reported as revenue against Shopify sales.
 - [Klaviyo Agency](${SITE_URL}/services/klaviyo-agency): Klaviyo agency for Shopify brands: runs flows, campaigns, segments and deliverability, and fixes the store data Klaviyo runs on.
 - [Shopify Store Development](${SITE_URL}/services/shopify-store-development): Custom Shopify store design and build for DTC and growth-stage brands.
 - [Shopify Plus Development](${SITE_URL}/services/shopify-plus-development): Enterprise Shopify Plus builds with custom theme, checkout, and integrations.
