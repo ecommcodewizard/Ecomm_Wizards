@@ -28,7 +28,7 @@ export const SHOPIFY_DEV_ATLANTA: ServiceGeoPage = {
   faqKeywords: ["shopify experts atlanta", "shopify expert atlanta"],
   metaTitle: "Shopify Agency Atlanta | Shopify Experts for Professional Stores",
   metaDescription:
-    "The Shopify agency Atlanta brands hire for a professional store that sells: custom design, subscriptions, quizzes and Shopify Plus, by Shopify experts at a fixed price.",
+    "The Shopify agency Atlanta brands hire for a professional store that sells: custom design, subscriptions, quizzes and Shopify Plus, at a fixed price.",
   shortTitle: "Shopify Agency Atlanta",
   serviceType: "Shopify development",
 
