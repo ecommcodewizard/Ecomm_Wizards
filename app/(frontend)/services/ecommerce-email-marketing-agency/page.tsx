@@ -303,6 +303,10 @@ export default function Page() {
               </div>
             ))}
           </div>
+          <div style={{ textAlign: "center", marginTop: 36 }}>
+            <p className="kv-lead" style={{ margin: "0 auto 18px", fontWeight: 600, color: C_DARK }}>Recognized two or more?</p>
+            <PrimaryCta label="Get a Free Email Audit" href="#book" />
+          </div>
         </div>
       </section>
 
@@ -629,7 +633,8 @@ export default function Page() {
           .std-hero-stat-num { font-size: 22px !important; }
           .std-hero-stat-label { font-size: 11px !important; }
           .em-hero-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-          .em-hero-email--2, .em-hero-email--4 { margin-top: 32px; }
+          .em-hero-email--2 { margin-top: 32px; }
+          .em-hero-email--3, .em-hero-email--4 { display: none; }
           .kv-lead { font-size: 15px; line-height: 25px; }
           .kv-checks, .kv-cases, .kv-steps, .kv-store-grid, .em-life, .em-qgrid { grid-template-columns: 1fr; }
           .kv-faq__q { font-size: 15px !important; }
