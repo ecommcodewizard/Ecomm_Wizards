@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { postHogLog, flushPostHogLogs } from "@/lib/posthog-logger";
 import { leadSchema, type LeadPayload } from "@/lib/validation";
 import { insertLead, type LeadInput } from "@/lib/leads";
 import { sendEmail, teamNotificationEmail } from "@/lib/email";
@@ -128,6 +129,14 @@ export async function POST(req: Request) {
   } catch (e) {
     console.error("[lead] email failed:", e);
   }
+
+  // PostHog Logs: outcome only (no lead fields, no PII). Flush runs after the response is sent.
+  postHogLog(saved || mailed ? "info" : "error", "lead_submission_processed", {
+    lead_type: lead.type,
+    saved_to_db: saved,
+    team_email_sent: mailed,
+  });
+  after(() => flushPostHogLogs());
 
   if (!saved && !mailed) {
     return NextResponse.json({ error: "Something went wrong. Please email us directly." }, { status: 500 });

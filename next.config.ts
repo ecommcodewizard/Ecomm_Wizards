@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 import { MERGED_POSTS } from "./lib/blog/merged";
 import { withPayload } from "@payloadcms/next/withPayload";
 
+// PostHog reverse proxy: route to the region in NEXT_PUBLIC_POSTHOG_HOST (us.i.posthog.com or eu.i.posthog.com)
+const posthogApiHost = new URL(process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com").hostname;
+const posthogAssetHost = posthogApiHost.replace(".i.posthog.com", "-assets.i.posthog.com");
+
 const nextConfig: NextConfig = {
   // BUILD PARALLELISM IS CAPPED ON PURPOSE. The first two Next 16 deploys to
   // Hostinger died during "Collecting page data" with "OS can't spawn worker
@@ -109,6 +113,24 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/ingest/static/:path*",
+        destination: `https://${posthogAssetHost}/static/:path*`,
+      },
+      {
+        source: "/ingest/array/:path*",
+        destination: `https://${posthogAssetHost}/array/:path*`,
+      },
+      {
+        source: "/ingest/:path*",
+        destination: `https://${posthogApiHost}/:path*`,
+      },
+    ];
+  },
+  // Required to support PostHog trailing slash API requests
+  skipTrailingSlashRedirect: true,
   async redirects() {
     return [
       // The blog launched at /blog and moved to /insights.

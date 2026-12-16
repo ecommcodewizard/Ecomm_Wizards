@@ -5,6 +5,8 @@
 // never break a form or a booking: a private window, blocked storage or a
 // missing GTM just means less data, never an error for the visitor.
 
+import posthog from "posthog-js";
+
 export type Attribution = {
   page?: string; // page the action happened on
   intent?: string; // ?intent= tag on that page, set by the button that led there (e.g. migration-test-drive)
@@ -72,8 +74,14 @@ export function getAttribution(): Attribution {
   return { ...ft, ...(page ? { page } : {}), ...(intent ? { intent } : {}) };
 }
 
-/** Pushes a dataLayer event for GTM. Never throws. */
+/** Pushes a dataLayer event for GTM and mirrors it to PostHog. Never throws. */
 export function track(event: string, params: Record<string, unknown> = {}): void {
+  try {
+    // Same event name and properties go to PostHog (initialised in instrumentation-client.ts).
+    if (posthog.__loaded) posthog.capture(event, { page_path: location.pathname, ...params });
+  } catch {
+    // PostHog unavailable: never affect the GTM push or the visitor
+  }
   try {
     const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
     w.dataLayer = w.dataLayer || [];
