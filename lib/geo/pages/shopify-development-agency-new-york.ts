@@ -155,10 +155,11 @@ export const SHOPIFY_DEV_NEW_YORK: GeoPage = {
     "shopify website developers new york",
     "shopify experts new york",
     "ongoing shopify maintenance new york",
-    // v5 §3.4 (Ahrefs 30/mo), in the development FAQ answer. v5's other term,
-    // "shopify developer new york" (80/mo), has no home that does not read as
-    // a keyword; "shopify website developers new york" already serves it.
+    // v5 §3.4 (Ahrefs 30/mo), in the development FAQ answer.
     "shopify development agency new york",
+    // v5 §3.4 (Ahrefs 80/mo), in the agency-or-freelancer FAQ answer, where
+    // the reader is deciding between a lone developer and an agency.
+    "shopify developer new york",
   ],
   faqKeywords: [
     "how to choose a shopify agency",
@@ -595,7 +596,7 @@ export const SHOPIFY_DEV_NEW_YORK: GeoPage = {
     {
       question: "Should we hire a Shopify agency or a freelancer?",
       answer:
-        "It depends on the job. A freelancer suits one clear task you can manage yourself, like a theme fix or a single integration. An agency suits work that spans design, build and marketing, or a store that can't stop when one person is away. If you need both, use both. Ask each one who covers your store when they're off, whether they're in New York or not.",
+        "It depends on the job. A freelancer suits one clear task you can manage yourself, like a theme fix or a single integration. An agency suits work that spans design, build and marketing, or a store that can't stop when one person is away. If you need both, use both. Before you sign either, ask any Shopify developer New York brands like yours are weighing up one thing: who covers your store when they're off?",
       unique: true,
     },
   ],
