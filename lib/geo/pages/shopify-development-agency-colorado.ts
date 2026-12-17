@@ -27,7 +27,7 @@ export const SHOPIFY_DEV_COLORADO: ServiceGeoPage = {
   faqKeywords: ["shopify development services boulder colorado"],
   metaTitle: "Shopify Development Agency Colorado | Stores for Every Season",
   metaDescription:
-    "The Shopify development agency Colorado brands hire for stores that sell in every season: custom builds, seasonal launches, headless and Shopify Plus at a fixed price.",
+    "The Shopify development agency Colorado brands hire for year-round stores: custom builds, seasonal launches, headless and Shopify Plus at a fixed price.",
   shortTitle: "Shopify Development Agency Colorado",
   serviceType: "Shopify development",
 
