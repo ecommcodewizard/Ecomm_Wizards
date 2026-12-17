@@ -27,7 +27,7 @@ export const SHOPIFY_DEV_CHICAGO: ServiceGeoPage = {
   faqKeywords: ["shopify design company chicago", "shopify website company chicago", "shopify expert chicago"],
   metaTitle: "Shopify Website Design Company Chicago | Design and Development",
   metaDescription:
-    "The Shopify website design company Chicago brands hire for custom design, theme builds, Shopify Plus and migrations. Shopify experts, fixed price, live in ~6 weeks.",
+    "The Shopify website design company Chicago brands hire for custom design, Shopify Plus and migrations. Shopify experts, fixed price, live in ~6 weeks.",
   shortTitle: "Shopify Website Design Company Chicago",
   serviceType: "Shopify website design",
 
