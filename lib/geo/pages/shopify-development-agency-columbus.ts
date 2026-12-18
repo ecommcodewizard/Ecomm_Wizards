@@ -25,7 +25,7 @@ export const SHOPIFY_DEV_COLUMBUS: ServiceGeoPage = {
   faqKeywords: ["shopify developers columbus", "columbus shopify developers", "shopify developer columbus oh", "shopify columbus"],
   metaTitle: "Shopify Development Columbus | Launch, Test and Scale on Shopify",
   metaDescription:
-    "Shopify development Columbus brands hire to launch, test and scale: custom themes, Shopify Plus, migrations and testing-ready builds. Fixed price, live in ~6 weeks.",
+    "Shopify development Columbus brands hire to launch, test and scale: custom themes, Shopify Plus and migrations. Fixed price, live in ~6 weeks.",
   shortTitle: "Shopify Development Columbus",
   serviceType: "Shopify development",
 
