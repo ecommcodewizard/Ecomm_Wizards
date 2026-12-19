@@ -26,7 +26,7 @@ export const SHOPIFY_DEV_MILWAUKEE: ServiceGeoPage = {
   faqKeywords: ["shopify developer milwaukee"],
   metaTitle: "Milwaukee Shopify Agency | Shopify Stores for Makers and Brands",
   metaDescription:
-    "The Milwaukee Shopify agency manufacturers hire to sell direct without undercutting dealers: custom builds, B2B, dealer locators and Shopify Plus, at a fixed price.",
+    "Looking for a Milwaukee Shopify agency to sell direct without undercutting dealers? Custom builds, B2B, dealer locators and Shopify Plus at a fixed price.",
   shortTitle: "Milwaukee Shopify Agency",
   serviceType: "Shopify development",
 
@@ -36,7 +36,7 @@ export const SHOPIFY_DEV_MILWAUKEE: ServiceGeoPage = {
     h1Gradient: "Shopify Agency",
     h1Tail: "Manufacturers Hire to Sell Direct Without Undercutting Dealers",
     intro:
-      "You've built the product and the dealer network. Now customers want to buy straight from you, and your dealers are watching how you do it. We're the Milwaukee Shopify agency manufacturers hire to sell direct the right way: [link:/services/shopify-theme-development|custom stores], [link:/services/shopify-b2b-store-setup|B2B portals], dealer locators, [link:/services/shopify-plus-development|Shopify Plus] and [link:/services/migration|migrations], at a fixed price agreed before work starts.",
+      "You've built the product and the dealer network. Now customers want to buy straight from you, and your dealers are watching how you do it. If you're looking for a Milwaukee Shopify agency to sell direct the right way, we build [link:/services/shopify-theme-development|custom stores], [link:/services/shopify-b2b-store-setup|B2B portals], dealer locators, [link:/services/shopify-plus-development|Shopify Plus] and [link:/services/migration|migrations], at a fixed price agreed before work starts.",
     stats: [
       { value: "150+", label: "Stores Built" },
       { value: "$400M+", label: "Client Revenue" },
@@ -52,7 +52,7 @@ export const SHOPIFY_DEV_MILWAUKEE: ServiceGeoPage = {
   },
 
   summary:
-    "Ecomm Wizards is a Milwaukee Shopify agency choice for manufacturers and product brands that want to sell direct alongside their dealers: custom Shopify stores, B2B and dealer portals, dealer locators, Shopify Plus and platform migrations. The team works only on Shopify, has built 150+ stores, and agrees a fixed price and launch date in writing before work starts.",
+    "Ecomm Wizards is a Shopify agency for Milwaukee manufacturers and product brands that want to sell direct alongside their dealers: custom Shopify stores, B2B and dealer portals, dealer locators, Shopify Plus and platform migrations. The team works only on Shopify, has built 150+ stores, and agrees a fixed price and launch date in writing before work starts.",
 
   trust: {
     heading: "Product Brands That Trust Us With Their Store",
