@@ -26,7 +26,7 @@ export const SHOPIFY_DEV_DENVER: ServiceGeoPage = {
   faqKeywords: ["denver shopify agency"],
   metaTitle: "Shopify Agency Denver | Stores Built to Scale",
   metaDescription:
-    "The Shopify agency Denver brands hire for stores built to scale: Shopify Plus, wholesale, subscriptions and migrations, at a fixed price agreed before work starts.",
+    "The Shopify agency Denver brands hire for stores built to scale: Shopify Plus, wholesale, subscriptions and migrations, at a fixed price agreed up front.",
   shortTitle: "Shopify Agency Denver",
   serviceType: "Shopify development",
 
