@@ -25,7 +25,7 @@ export const SHOPIFY_DEV_CHARLOTTE: ServiceGeoPage = {
   faqKeywords: ["shopify developers charlotte", "charlotte shopify design agency", "shopify design charlotte nc", "shopify developer charlotte nc"],
   metaTitle: "Shopify Development Charlotte NC | Custom Design and Builds",
   metaDescription:
-    "Shopify development Charlotte brands hire for custom themes, Shopify Plus, B2B and WooCommerce moves. 150+ stores built, fixed price, most live in about 6 weeks.",
+    "Shopify development Charlotte brands hire for themes, Shopify Plus, B2B and WooCommerce moves. 150+ stores built, fixed price, most live in about 6 weeks.",
   shortTitle: "Shopify Development Charlotte",
   serviceType: "Shopify development",
 
