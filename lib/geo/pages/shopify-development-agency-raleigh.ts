@@ -27,7 +27,7 @@ export const SHOPIFY_DEV_RALEIGH: ServiceGeoPage = {
   faqKeywords: [],
   metaTitle: "Shopify Development Services Raleigh | Smart Products, Clear Stores",
   metaDescription:
-    "Shopify development services Raleigh brands hire to make smart products easy to buy: quizzes, comparison tables, custom themes and Shopify Plus at a fixed price.",
+    "Shopify development services Raleigh brands hire to make smart products easy to buy: quizzes, comparison tables, themes and Shopify Plus at a fixed price.",
   shortTitle: "Shopify Development Services Raleigh",
   serviceType: "Shopify development",
 
