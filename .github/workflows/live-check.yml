@@ -57,20 +57,24 @@ jobs:
           /robots.txt | Sitemap"
           if [ -n "$EXTRA" ]; then checks="$checks
           $EXTRA"; fi
-          fail=0
+          fail=0; noconn=0; total=0
           while IFS= read -r line; do
             line="$(echo "$line" | sed 's/^ *//')"
             [ -z "$line" ] && continue
             path="$(echo "$line" | cut -d'|' -f1 | sed 's/ *$//')"
             want="$(echo "$line" | cut -d'|' -f2- | sed 's/^ *//')"
-            body="$(mktemp)"
-            code=$(curl -sS -L -o "$body" -w '%{http_code}' -A 'EcommWizardsLiveCheck/1.0' "$base$path?lc=$(date +%s)" || echo 000)
+            body="$(mktemp)"; total=$((total+1))
+            code=$(curl -sS -L --connect-timeout 15 --max-time 60 --retry 1 --retry-delay 10 --retry-connrefused -o "$body" -w '%{http_code}' -A 'EcommWizardsLiveCheck/1.0' "$base$path?lc=$(date +%s)" || echo 000)
             if [ "$code" != "200" ]; then
               echo "::error::$path returned HTTP $code"; fail=1
+              case "$code" in *000*) noconn=$((noconn+1));; esac
             elif ! grep -qF -- "$want" "$body"; then
               echo "::error::$path is up but does not contain: $want"; fail=1
             else
               echo "OK  $path ($code) contains: $want"
             fi
           done <<< "$checks"
+          if [ "$total" -gt 0 ] && [ "$noconn" -eq "$total" ]; then
+            echo "::error::RUNNER_NO_CONNECT: this GitHub runner could not connect to ecommwizards.com for any of $total checks. Seen on 17-18 Dec while other runners got 200s at the same time; re-run before treating the site as down."
+          fi
           exit $fail
