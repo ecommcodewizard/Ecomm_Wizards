@@ -120,6 +120,9 @@ const nextConfig: NextConfig = {
         { source: `/blog/${slug}`, destination, permanent: true },
       ]),
       { source: "/blog/:slug", destination: "/insights/:slug", permanent: true },
+      // 12 Dec 2026 (REDIRECT-01, owner yes needed): 404 URL (no such post) linked from the
+      // CMS post /insights/shopify-theme-vs-headless-commerce; 404 in Ahrefs Site Audit 11 Dec.
+      { source: "/insights/headless-commerce-examples", destination: "/services/headless-shopify-agency", permanent: true },
       {
         source: "/shopify-app-setup-and-app-optimization",
         destination: "/services/shopify-app-setup-and-app-optimization",
