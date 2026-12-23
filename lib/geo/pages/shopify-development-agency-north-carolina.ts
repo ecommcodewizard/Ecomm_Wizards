@@ -95,7 +95,7 @@ export const SHOPIFY_DEV_NORTH_CAROLINA: ServiceGeoPage = {
     label: "Design and Development",
     heading: "Shopify Design and Development From One Team",
     intro:
-      "Designers and developers work side by side in-house, and only on Shopify. Once the store is live, we can also run [link:/services/shopify-cro-agency|conversion rate optimization] and [link:/services/shopify-seo-agency|Shopify SEO].",
+      "Designers and developers work side by side in-house, and only on Shopify. Once the store is live, we can also run [link:/services/shopify-cro-agency|conversion rate optimization] and [link:/services/shopify-seo-agency|Shopify SEO]. Selling from one of the big metros? Our [link:/services/shopify-development-agency/charlotte|Charlotte] and [link:/services/shopify-development-agency/raleigh|Raleigh] pages cover what changes there.",
     // Visual rows (owner, 2026-11-12): 8 services merged to 6, each with a
     // case study the page's own case-studies section doesn't use.
     items: [

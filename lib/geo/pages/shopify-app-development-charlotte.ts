@@ -94,7 +94,7 @@ export const SHOPIFY_APP_CHARLOTTE: ServiceGeoPage = {
     label: "App Development Services",
     heading: "Shopify App Development Services for Charlotte Brands",
     intro:
-      "Everything below is scoped, built and supported in-house by developers who work only on Shopify. If what you need turns out to be an existing app set up properly, we'll tell you: [link:/services/shopify-app-setup-and-app-optimization|app setup] is a much smaller job than a build.",
+      "Everything below is scoped, built and supported in-house by developers who work only on Shopify. If what you need turns out to be an existing app set up properly, we'll tell you: [link:/services/shopify-app-setup-and-app-optimization|app setup] is a much smaller job than a build. Need the store itself built, not an app? Our [link:/services/shopify-development-agency/charlotte|Shopify development page for Charlotte] covers that.",
     // Visual rows. Case studies avoid the page's own three (emma&noah,
     // UntuckIt, Vytronix).
     items: [
