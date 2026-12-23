@@ -834,10 +834,10 @@ export default function Page() {
               ))}
               <div style={{ marginTop: "28px", padding: "20px", background: "rgba(61,199,122,0.08)", borderRadius: "12px", border: "1px solid rgba(61,199,122,0.2)" }}>
                 <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: 14, color: "rgba(255,255,255,0.75)", margin: "0 0 12px", lineHeight: 1.6 }}>
-                  Not sure whether you qualify? Book a 20-minute call. We will tell you honestly, including if we think you should focus on something else first.
+                  Not sure whether you qualify? Book a 30-minute call. We will tell you honestly, including if we think you should focus on something else first.
                 </p>
                 <Link href="/book-shopify-consultation" style={{ fontFamily: "'Poppins', sans-serif", fontSize: 14, fontWeight: 600, color: "#3DC77A", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                  Book a free 20-minute call
+                  Book a 30-minute call
                   <svg width="12" height="9" viewBox="0 0 14 10" fill="none" aria-hidden>
                     <path d="M0 5H14M14 5L9 0M14 5L9 10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
