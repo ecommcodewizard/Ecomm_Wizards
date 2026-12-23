@@ -507,7 +507,7 @@ export default function Page() {
                   className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                   style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
                 >
-                  <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Architecture Call</span>
+                  <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                   <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
                 </Link>
               </span>
@@ -745,7 +745,7 @@ export default function Page() {
                   If a theme is the right answer, we will tell you, and we will build you a fast one instead. Book a call and we will give you a straight recommendation.
                 </p>
                 <Link href="/book-shopify-consultation" style={{ fontFamily: "'Poppins', sans-serif", fontSize: 14, fontWeight: 600, color: "#3DC77A", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                  Book a free architecture call
+                  Book a 30-minute call
                   <svg width="12" height="9" viewBox="0 0 14 10" fill="none" aria-hidden>
                     <path d="M0 5H14M14 5L9 0M14 5L9 10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
@@ -775,7 +775,7 @@ export default function Page() {
               Our headless Shopify development services cover the full headless commerce build: architecture, Hydrogen or Next.js development, CMS integration, migration, and <Link href="/services/shopify-maintenance-and-support" style={{ color: "#1F7A45", textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 600 }}>ongoing support</Link>. Every service your build needs, in-house and fixed price.
             </p>
             <Link href="/book-shopify-consultation" className="std-cta-sol mt-8">
-              Book a Free Architecture Call
+              Book a 30-minute call
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden>
                 <path d="M0 5H14M14 5L9 0M14 5L9 10" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -1028,7 +1028,7 @@ export default function Page() {
                 className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Architecture Call</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
               </Link>
             </span>
@@ -1145,7 +1145,7 @@ export default function Page() {
                 className="inline-flex items-center gap-2 rounded-full bg-black group-hover:bg-white transition-all duration-300 px-[32px] py-[14px]"
                 style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600 }}
               >
-                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a Free Architecture Call</span>
+                <span className="text-white group-hover:text-black transition-colors duration-300 whitespace-nowrap">Book a 30-minute call</span>
                 <span className="text-white group-hover:text-black transition-colors duration-300"><Arrow /></span>
               </Link>
             </span>

@@ -27,7 +27,7 @@ export const SHOPIFY_DEV_MIAMI: ServiceGeoPage = {
   faqKeywords: ["shopify expert miami", "shopify web developer miami"],
   metaTitle: "Shopify Developer Miami | Shopify Experts for the Americas",
   metaDescription:
-    "Shopify developer Miami brands hire to sell across the Americas: custom builds, Shopify Plus, Markets for currencies and languages. Shopify experts, fixed price.",
+    "Shopify developer Miami brands hire to sell across the Americas: custom builds, Shopify Plus, local currencies and languages. Shopify experts, fixed price.",
   shortTitle: "Shopify Developer Miami",
   serviceType: "Shopify development",
 
