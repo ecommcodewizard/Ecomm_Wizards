@@ -28,7 +28,7 @@ export const SHOPIFY_DEV_SAN_ANTONIO: ServiceGeoPage = {
   faqKeywords: [],
   metaTitle: "Shopify Agency San Antonio | Turn Visitors Into Regulars",
   metaDescription:
-    "The Shopify agency San Antonio brands hire to turn one-time visitors into online regulars: new stores, redesigns, Shopify POS and subscriptions at a fixed price.",
+    "The Shopify agency San Antonio brands hire to turn one-time visitors into regulars: new stores, redesigns, Shopify POS and subscriptions at a fixed price.",
   shortTitle: "Shopify Agency San Antonio",
   serviceType: "Shopify development",
 

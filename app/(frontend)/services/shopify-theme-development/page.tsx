@@ -495,7 +495,7 @@ export default function Page() {
               Shopify Theme Development Services We Offer
             </h2>
             <p className="mt-5" style={{ color: C_TEXT, fontSize: 16, lineHeight: "28px" }}>
-              From fully custom Shopify theme development to targeted redesigns and performance upgrades, we cover every aspect of theme work your store needs to stay fast, flexible, and built to sell.
+              From fully custom Shopify theme development to targeted redesigns and performance upgrades, we cover every aspect of theme work your store needs to stay fast, flexible, and built to sell. Already have finished designs? Our <Link href="/services/figma-to-shopify-conversion" style={{ color: "#1F7A45", textDecoration: "underline", textUnderlineOffset: "2px", fontWeight: 600 }}>Figma to Shopify conversion</Link> service turns them into a working theme.
             </p>
             <Link href="/book-shopify-consultation" className="std-cta-sol mt-8">
               Book a Call
