@@ -287,7 +287,7 @@ export const ECOMMERCE_AGENCY_DENVER: GeoPage = {
     label: "What we do",
     heading: "Take one of these, or the lot",
     intro:
-      "Every row links to the store it was done for, and none of it assumes you are starting again. Most brands arrive asking for the last one and need the second. Between them they are the range an ecommerce agency Denver teams retain has to cover.",
+      "Every row links to the store it was done for, and none of it assumes you are starting again. Most brands arrive asking for the last one and need the second. Between them they are the range an ecommerce agency Denver teams retain has to cover. Already on Shopify, or set on it? Our [link:/services/shopify-development-agency/denver|Shopify work for Denver brands] goes deeper.",
     items: [
       {
         label: "Design and build",

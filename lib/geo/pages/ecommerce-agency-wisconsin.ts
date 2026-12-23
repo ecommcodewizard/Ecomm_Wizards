@@ -323,7 +323,7 @@ export const ECOMMERCE_AGENCY_WISCONSIN: GeoPage = {
     label: "What we do",
     heading: "Take one of these, or the lot",
     intro:
-      "Every row links to the store it was done for. Most brands come asking about one of these and leave having bought another. Together they are the whole of what an ecommerce agency Wisconsin teams retain gets asked to do.",
+      "Every row links to the store it was done for. Most brands come asking about one of these and leave having bought another. Together they are the whole of what an ecommerce agency Wisconsin teams retain gets asked to do. Selling from Milwaukee on Shopify? Our [link:/services/shopify-development-agency/milwaukee|Shopify work for Milwaukee brands] goes deeper.",
     items: [
       {
         label: "Design and build",

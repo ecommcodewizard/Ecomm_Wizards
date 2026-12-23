@@ -96,7 +96,7 @@ export const SHOPIFY_DEV_COLORADO: ServiceGeoPage = {
     label: "Development Services",
     heading: "Shopify Development Built Around Your Seasons",
     intro:
-      "Everything is built in-house by people who work only on Shopify. Once the store is live, we can also run [link:/services/shopify-cro-agency|conversion rate optimization] and [link:/services/shopify-seo-agency|Shopify SEO].",
+      "Everything is built in-house by people who work only on Shopify. Once the store is live, we can also run [link:/services/shopify-cro-agency|conversion rate optimization] and [link:/services/shopify-seo-agency|Shopify SEO]. Selling from Denver? Our [link:/services/shopify-development-agency/denver|Denver page] covers what changes there.",
     // Visual rows (owner, 2026-11-12): 8 services merged to 6, each with a
     // case study the page's own case-studies section doesn't use.
     items: [
@@ -175,7 +175,7 @@ export const SHOPIFY_DEV_COLORADO: ServiceGeoPage = {
       {
         icon: "receipt",
         name: "Colorado Sales Tax, City by City",
-        desc: "Colorado lets home-rule cities, Denver among them, collect their own sales tax, so the tax on an order depends on exactly where it's delivered. Out-of-state sellers must collect once their Colorado sales pass $100,000 a year. We set up Shopify Tax to charge each address correctly, and your accountant handles registration and filing.",
+        desc: "Colorado lets its home-rule cities collect their own sales tax, so the tax on an order depends on exactly where it's delivered. Out-of-state sellers must collect once their Colorado sales pass $100,000 a year. We set up Shopify Tax to charge each address correctly, and your accountant handles registration and filing.",
       },
     ],
   },
@@ -221,7 +221,7 @@ export const SHOPIFY_DEV_COLORADO: ServiceGeoPage = {
 
   compare: {
     heading: "Comparing Colorado Ecommerce Agencies With Shopify Expertise",
-    intro: "Colorado ecommerce agencies with Shopify expertise range from Denver studios to Boulder consultants and national partners. Here is how to tell which fits your brand.",
+    intro: "Colorado ecommerce agencies with Shopify expertise range from local studios to Boulder consultants and national partners. Here is how to tell which fits your brand.",
     options: [
       {
         name: "Local full-service agency",
