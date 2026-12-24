@@ -1,12 +1,17 @@
 # SEO + GEO work — current status & how to resume
 *Read this first in any new session or on any machine. Update it at the end of every working session.*
-**Last updated:** 10 Dec 2026 · **Owner:** Mateen (GitHub `ecommcodewizard`) · **Operator:** Claude Code
+**Last updated:** 24 Dec 2026 · **Owner:** Mateen (GitHub `ecommcodewizard`) · **Operator:** Claude Code
 
 ---
 
-## 1. Where we are (10 Dec 2026)
+## 1. Where we are (24 Dec 2026)
 | Item | Status |
 |---|---|
+| Blog (24 Dec) | Daily publishing from owner drafts: research + optimise + CMS draft, owner adds the featured image, one post a day. Live: SEO checklist (22 Dec), Magento to Shopify migration guide (23 Dec), How to choose a Shopify migration agency (24 Dec). Draft waiting for its image: Shopify Schema Markup (#35). CMS edits go through the live Payload REST API (`/cms-api`), not the local DB |
+| Blog internal links (24 Dec) | BLOG-LINK-01 live: 29 new in-body links + 11 fixes on 20 posts (old `/blog/` links that 308'd, 3 links to a 404, a link to the merged CRO post). Sources picked by GSC impressions |
+| Geo city pages (24 Dec) | 75 geo pages live (42 v4 + 33 v5: dev Phase 1 + 2a, app Phase 1). First monthly check: 32/33 new pages have impressions (Ohio none); 12 rank under 30 for their own primary, so the S2→S3 gate (email city pages) is already met. Cannibalisation on Milwaukee/Denver/Charlotte fixed with in-body links, GEO-LINK-01 (PR #280, live) |
+| Email hub | `/services/ecommerce-email-marketing-agency` live since 15 Dec; 2 of 7 CRO fixes applied (owner's choice) |
+| GSC data route | Ahrefs GSC import still stuck at July; `seo-data` branch does not exist (AWAY-01 secret not set), Porter GSC only has 100xelevate. Checks run from owner CSV exports for now |
 | Master rulebook | [MASTER-SEO-GEO-PLAN.md](MASTER-SEO-GEO-PLAN.md) — copied from the owner's file |
 | Site plan | [ECOMM-WIZARDS-SEO-PLAN.md](ECOMM-WIZARDS-SEO-PLAN.md) v1.2 (PR #231, merged) — **north star: qualified calls held per week** |
 | Tracker | [SEO-GEO-Site-Tracker.xlsx](SEO-GEO-Site-Tracker.xlsx) — intake filled, Weekly Bookings tab, Nov KPIs, Change Log |
@@ -34,6 +39,7 @@
 - **10 Dec 2026:** also app partners with **Nosto, Okendo, Gorgias**. Recharge listing: not now (all directory listings and listicle pitches parked). Banned booking-button wording: change it (done, #248). Daily report data: via **Ahrefs** GSC Insights.
 
 ## 3. Waiting on the owner
+0. **New 24 Dec:** (a) featured image for Schema Markup (#35), then publish; (b) Request Indexing for `/services/shopify-development-agency/ohio` (0 impressions in 3 months); (c) start the email city pages now or in January (gate met); (d) remove partner claims from 4 old blog posts? (Plus consultants says the badge was "retired in December 2024", which conflicts with section 2; also BigCommerce migration, Theme vs Headless, ERP guide); (e) Everlast/BARK claims on the headless hub (blocks the headless test pages); (f) fix the GSC data feed (AWAY-01 secret, or reconnect Ahrefs, or add ecommwizards.com to Porter) so monthly checks don't need manual exports; (g) CDN purge + Request Indexing for each new blog post.
 1. ~~Ahrefs export, PR #232/#233 merges, disavow upload~~ all done 1 Dec.
 2. ★ Search Console → Pages → filter "Sitemap: sitemap.xml" → export the **not-indexed** list (why only 120 pages are indexed).
 3a. Optional: delete the old red "Deploy to production" runs (Sep 5–17) in GitHub Actions; the workflow file no longer exists, so they are harmless.
@@ -49,6 +55,7 @@
 7. Team bios, founder name, review profile links (Clutch, Google, Trustpilot), competitors per market (or "you propose").
 
 ## 4. Next steps for Claude (in order)
+00. **Set 24 Dec:** publish Schema Markup when its image lands, then add its 3 planned links (BigCommerce migration "structured data", Shopify SEO agency post "FAQ schema", SEO checklist "Product schema"). ~20 Jan–3 Feb: GSC check Magento guide vs `/services/migration/magento-to-shopify` (baseline 0 clicks, 635 impr, p70.5) and the migration agency guide vs `/services/migration` ("shopify migration agency" 1,259 impr, p65). ~21 Jan: recheck GEO-LINK-01 searches (Milwaukee, Denver, Charlotte; before numbers in Change Log) and BLOG-LINK-01 (`/insights/` export). Email city pages (v5.1, 23 Phase 1, max 5 a week) once the owner says go. Late Feb: day-90 review of the v5 city pages.
 0. **Earned links (started 2 Dec):** prospects in tracker tab *Link Prospects*; profile pack `seo/profiles/directory-profile-pack.md`; pitch drafts `seo/outreach/listicle-pitches.md`. Blocked on the partner-tier contradiction (site says "Shopify Platinum Partner" with no directory listing). After 10 Dec (Ahrefs API units reset): Link Intersect vs Swanky, Craftberry, Velstar, Domaine, Avex.
 1. ~~Code PR 1~~ → **PR #227 merged** 17 Nov. Verify live: sitemap has /insights, home schema logo is ImageObject, test booking shows a Source. Partner wording postponed until the tier is confirmed.
 1b. ~~Booking-path UX~~ → **PR #233**. Still open from that list: real `/reviews` content, contact details, Organization contactPoint + fuller sameAs (all need owner inputs). Sitemap lastmod skipped on purpose (see `app/sitemap.ts`).
@@ -87,6 +94,7 @@
 | 2026-12-02 | Quick-wins pass: titles already right, pages sit at 50–78 → authority problem; internal links PR #240 (merged). Payload: Plus/CRO posts set to Draft, theme post links to theme service. Earned links started: SERPs dominated by agency listicles; no profiles on Shopify Partner Directory, Clutch, DesignRush, GoodFirms, Klaviyo/Recharge/Rebuy directories. Profile pack + pitch drafts. Flag: "Shopify Platinum Partner" claim vs no directory listing. |
 | 2026-12-10 | Ahrefs units reset → Link Intersect vs 5 agencies: 55 gap domains (PR #247); app directories are the biggest group (Recharge 5/5). Owner: Nosto/Okendo/Gorgias partners; listings parked. Booking page one-offer rewrite (#246) and 39 button labels (#248) merged; booking page verified live. Old red GitHub Actions runs explained (deleted workflow). Owner reconnected Google in Ahrefs; GSC data not flowing yet. |
 | 2026-12-10 (manager) | First manager run (19:00 PKT). Owner merged #254 (ecommerce SEO post → service page, 301) and #255 (manager setup); live check passed for both, incl. CTR-01 title on /insights/shopify-plus-consultants and the 301. No Search Console data yet (AWAY-01 secret pending; Ahrefs GSC import still "no GSC data"). Opened #256 (booking copy pass 2, needs yes). |
+| 2026-12-22 → 24 | Blog: SEO checklist, Magento guide and migration agency guide researched, optimised and published via the CMS API; Schema Markup drafted. Email hub fixes 4+5 and NY dev keyword live. First monthly city-page check from a GSC export: gate for email city pages met; Milwaukee/Denver/Charlotte cannibalisation fixed with in-body links (GEO-LINK-01, PR #280, live). Blog interlinking BLOG-LINK-01 live (29 links + 11 fixes). Change Log rows 32–33. |
 | 2026-11-17 | PR #227 opened: booking/lead attribution + tracking, sitemap blog + lastmod, blog schema fixes. Tested: typecheck, build, geo:check 5/5, local smoke test, headless-browser check of first touch + cta_click. `npm ci` run locally (node_modules now installed). |
 
 ## 8. Scheduled manager (set up 10 Dec 2026)
