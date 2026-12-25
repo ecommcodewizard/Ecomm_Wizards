@@ -50,7 +50,7 @@ const TRUST_LOGOS = [
   { src: "/images/Case%20studies/logos/Twillory.png", alt: "Twillory" },
 ];
 
-/* â”€â”€ Shared "why us", keyed by hub. Identical to the hub's own cards. â”€â”€ */
+/* ── Shared "why us", keyed by hub. Identical to the hub's own cards. ── */
 type WhyCard = { title: string; desc: ReactNode; icon: ReactNode };
 const svg = (d: ReactNode) => (
   <svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
@@ -90,7 +90,7 @@ const WHY_US: Record<string, { heading: [string, string]; desc: string; cards: W
   // already on /services/ecommerce-email-marketing-agency (strategist runs
   // three accounts at most, first flows within two weeks, client owns the
   // account, retainer or fixed project, revenue reported against Shopify).
-  // No Klaviyo partner claim (v5.1 Â§6c).
+  // No Klaviyo partner claim (v5.1 §6c).
   "/services/ecommerce-email-marketing-agency": {
     heading: ["Why Shopify Brands Choose Ecomm Wizards as Their", "Email Marketing Agency"],
     desc: "Email is the one channel where you already own the audience. Here is what you get when we run yours:",
@@ -106,7 +106,7 @@ const WHY_US: Record<string, { heading: [string, string]; desc: string; cards: W
   },
 };
 
-/* â”€â”€ Hub-specific labels for the shared parts (CTA, booking box, card alt). â”€â”€ */
+/* ── Hub-specific labels for the shared parts (CTA, booking box, card alt). ── */
 type HubUi = { cta: string; bookLabel: string; who: string; chips: string[]; caseAlt: string };
 const DEFAULT_UI: HubUi = {
   cta: "Book a 30-minute call",
@@ -125,7 +125,7 @@ const HUB_UI: Record<string, HubUi> = {
   },
 };
 
-/* â”€â”€ Icons â”€â”€ */
+/* ── Icons ── */
 const ICONS: Record<ServiceIcon, ReactNode> = {
   clock: <><circle cx="14" cy="14" r="11" /><path d="M14 8v6l4 2" /></>,
   grid: <><rect x="3" y="3" width="10" height="10" rx="2" /><rect x="15" y="3" width="10" height="10" rx="2" /><rect x="3" y="15" width="10" height="10" rx="2" /><rect x="15" y="15" width="10" height="10" rx="2" /></>,
@@ -462,7 +462,7 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
               </div>
             ))}
             <div className="svc-cmp-card svc-cmp-card--us">
-              <span className="sda-compare-pill" style={{ display: "inline-block", background: "rgba(61,199,122,0.15)", color: "#3DC77A", fontFamily: "Poppins, sans-serif", fontSize: 16, fontWeight: 600, borderRadius: 999, padding: "6px 16px", marginBottom: 18, border: "1px solid rgba(61,199,122,0.3)" }}>âœ“ {page.compare.us.name}</span>
+              <span className="sda-compare-pill" style={{ display: "inline-block", background: "rgba(61,199,122,0.15)", color: "#3DC77A", fontFamily: "Poppins, sans-serif", fontSize: 16, fontWeight: 600, borderRadius: 999, padding: "6px 16px", marginBottom: 18, border: "1px solid rgba(61,199,122,0.3)" }}>✓ {page.compare.us.name}</span>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
                 {page.compare.us.points.map((pt) => (
                   <li key={pt} style={{ display: "flex", alignItems: "flex-start", gap: 10, fontFamily: "Poppins, sans-serif", fontSize: 15, color: "#ffffff", lineHeight: 1.5 }}>
