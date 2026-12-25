@@ -21,6 +21,7 @@ import SdaFaqAccordion from "@/app/(frontend)/services/shopify-development-agenc
 import CalEmbed from "@/app/(frontend)/book-shopify-consultation/CalEmbed";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { APP_CASE_STUDIES } from "@/lib/shopify-app-studies";
+import { KLAVIYO_CASE_STUDIES } from "@/lib/klaviyo-studies";
 import { assertServicePublishable, canonicalUrl, geoForHub, hubPathToLabel } from "@/lib/geo/registry";
 import HubCityLinks from "@/components/sections/geo/HubCityLinks";
 import DisciplineBlocks from "@/components/sections/geo/DisciplineBlocks";
@@ -49,7 +50,7 @@ const TRUST_LOGOS = [
   { src: "/images/Case%20studies/logos/Twillory.png", alt: "Twillory" },
 ];
 
-/* ── Shared "why us", keyed by hub. Identical to the hub's own cards. ── */
+/* â”€â”€ Shared "why us", keyed by hub. Identical to the hub's own cards. â”€â”€ */
 type WhyCard = { title: string; desc: ReactNode; icon: ReactNode };
 const svg = (d: ReactNode) => (
   <svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
@@ -85,9 +86,46 @@ const WHY_US: Record<string, { heading: [string, string]; desc: string; cards: W
     ],
     closing: "Every app we build is documented, tested against Shopify's current API version and handed over completely, so it keeps working long after launch.",
   },
+  // Email hub (2026-12-25). Every card restates an owner-confirmed fact
+  // already on /services/ecommerce-email-marketing-agency (strategist runs
+  // three accounts at most, first flows within two weeks, client owns the
+  // account, retainer or fixed project, revenue reported against Shopify).
+  // No Klaviyo partner claim (v5.1 Â§6c).
+  "/services/ecommerce-email-marketing-agency": {
+    heading: ["Why Shopify Brands Choose Ecomm Wizards as Their", "Email Marketing Agency"],
+    desc: "Email is the one channel where you already own the audience. Here is what you get when we run yours:",
+    cards: [
+      { title: "A Strategist With Three Accounts at Most", desc: <>The person you meet on the first call runs your account, and they run no more than three. Your flows and calendar get real attention, not a slot in a queue of twenty brands.</>, icon: svg(<><circle cx="16" cy="11" r="5" /><path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9" /></>) },
+      { title: "First Flows Live Within Two Weeks", desc: <>We start with the flows closest to revenue, usually welcome and cart recovery, and have them live within two weeks of signing. <span className="sda-why-hl">You see revenue by flow from the first month.</span></>, icon: svg(<><circle cx="16" cy="16" r="12" /><path d="M16 9v7l5 3" /></>) },
+      { title: "Reported in Revenue, Not Opens", desc: <>Weekly and monthly reports show revenue by flow and campaign next to your Shopify total. Open rates appear, but they are never the proof, because Apple Mail opens emails automatically.</>, icon: svg(<><path d="M4 26h24" /><path d="M8 21v-6M14 21V10M20 21v-8M26 21V6" /></>) },
+      { title: "We Build Shopify Stores Too", desc: <>When a flow underperforms because of your theme, your signup forms or your product data, we fix the Shopify side ourselves. We have built 150+ Shopify stores, so nothing gets handed back to you.</>, icon: svg(<><path d="M5 12l3-7h16l3 7" /><path d="M5 12h22v15H5z" /><path d="M13 27v-8h6v8" /></>) },
+      { title: "You Own Everything", desc: <>The account, flows, templates and data stay yours. If we hold the account for you, we hand it all back the day you ask. <span className="sda-why-hl">Nothing is locked to us.</span></>, icon: svg(<><path d="M6 10l-4 6 4 6" /><path d="M26 10l4 6-4 6" /><path d="M19 6l-6 20" /></>) },
+      { title: "Terms in Writing Before Anything Starts", desc: <>A monthly retainer or a fixed project, month-to-month or a fixed term. Scope and price are agreed in writing first, and you approve every send before it goes out.</>, icon: svg(<><rect x="4" y="5" width="24" height="24" rx="3" /><path d="M22 3v4M10 3v4M4 13h24" /><path d="M10 19l3 3 6-6" /></>) },
+    ],
+    closing: "Every flow we build is written for your products, tested before it goes live and kept only if it earns its place.",
+  },
 };
 
-/* ── Icons ── */
+/* â”€â”€ Hub-specific labels for the shared parts (CTA, booking box, card alt). â”€â”€ */
+type HubUi = { cta: string; bookLabel: string; who: string; chips: string[]; caseAlt: string };
+const DEFAULT_UI: HubUi = {
+  cta: "Book a 30-minute call",
+  bookLabel: "30-minute call",
+  who: "You talk to Shopify developers who have shipped 150+ stores, not a sales rep.",
+  chips: ["Free", "No obligation", "Fixed quote in 48 hours"],
+  caseAlt: "Shopify case study",
+};
+const HUB_UI: Record<string, HubUi> = {
+  "/services/ecommerce-email-marketing-agency": {
+    cta: "Get a Free Email Audit",
+    bookLabel: "Free email audit",
+    who: "You talk to the email strategist who would run your account, not a sales rep.",
+    chips: ["Free", "No contract", "You keep the findings"],
+    caseAlt: "email marketing case study",
+  },
+};
+
+/* â”€â”€ Icons â”€â”€ */
 const ICONS: Record<ServiceIcon, ReactNode> = {
   clock: <><circle cx="14" cy="14" r="11" /><path d="M14 8v6l4 2" /></>,
   grid: <><rect x="3" y="3" width="10" height="10" rx="2" /><rect x="15" y="3" width="10" height="10" rx="2" /><rect x="3" y="15" width="10" height="10" rx="2" /><rect x="15" y="15" width="10" height="10" rx="2" /></>,
@@ -153,8 +191,9 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
   const url = canonicalUrl(page);
   const trail = breadcrumbTrail(page);
   const why = WHY_US[page.hub] ?? WHY_US["/services/shopify-development-agency"];
+  const ui = HUB_UI[page.hub] ?? DEFAULT_UI;
   const studies = page.caseStudies.items
-    .map((item) => ({ item, cs: [...CASE_STUDIES, ...APP_CASE_STUDIES].find((c) => c.slug === item.slug) }))
+    .map((item) => ({ item, cs: [...CASE_STUDIES, ...APP_CASE_STUDIES, ...KLAVIYO_CASE_STUDIES].find((c) => c.slug === item.slug) }))
     .filter((x): x is { item: (typeof page.caseStudies.items)[number]; cs: (typeof CASE_STUDIES)[number] } => Boolean(x.cs));
   const faqs = page.faqs.map((f) => ({ q: faqPlainText(f.question), a: faqPlainText(f.answer) }));
   const h = page.hero;
@@ -187,7 +226,7 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
               ))}
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", marginTop: "32px" }}>
-              <PillCta />
+              <PillCta label={ui.cta} />
               <Link href="#case-studies" className="sda-hero-secondary-cta" style={{ fontFamily: "'Poppins', sans-serif", fontSize: 15, fontWeight: 600, color: "rgba(255,255,255,0.7)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "6px", padding: "14px 0" }}>
                 See Our Work
                 <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden><path d="M0 5H14M14 5L9 0M14 5L9 10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -298,13 +337,33 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
             <h2 style={{ color: C_DARK, fontSize: 42, fontWeight: 700, lineHeight: 1.2, margin: "12px 0 0" }}>{page.services.heading}</h2>
             <p className="mt-5" style={{ color: C_TEXT, fontSize: 16, lineHeight: "28px" }}>{rich(page.services.intro)}</p>
             <Link href="#book-a-call" className="std-cta-sol mt-8">
-              Book a 30-minute call
+              {ui.cta}
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" aria-hidden><path d="M0 5H14M14 5L9 0M14 5L9 10" stroke="white" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Link>
           </div>
           <SdaAccordion items={page.services.items} />
         </div>
       </section>
+      )}
+
+      {/* 4b. Lifecycle stages (CREAM), optional, borrowed from the email hub. */}
+      {page.lifecycle && (
+        <section className="svc-life" style={{ background: C_CREAM, padding: "60px 20px" }} aria-label={page.lifecycle.heading}>
+          <div className="mx-auto" style={{ maxWidth: "1320px" }}>
+            <p className="svc-sec-label">{page.lifecycle.label}</p>
+            <h2 className="si-feat-heading">{page.lifecycle.heading}</h2>
+            <p className="si-feat-desc">{rich(page.lifecycle.intro)}</p>
+            <ol className="svc-life-grid">
+              {page.lifecycle.items.map((s, i) => (
+                <li key={s.name} className="svc-life-item">
+                  <span className="svc-life-num">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.name}</h3>
+                  <p>{rich(s.desc)}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
       )}
 
       {/* 5. Location section (DARK) */}
@@ -322,7 +381,7 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}><PillCta /></div>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}><PillCta label={ui.cta} /></div>
         </div>
       </section>
 
@@ -339,15 +398,15 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
                     // Lazy: autoplay ignores preload="none" and fetched all three files on page open (2026-11-12 measurement).
                     <LazyAutoplayVideo src={cardVideoFor(item.video)} poster={posterFor(item.video)} label={`${cs.brandName} Shopify case study`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                   ) : (
-                    <Image src={cs.heroImage} overrideSrc={cs.heroImage} alt={`${cs.brandName} Shopify case study`} fill className="sda-cs-card-img" style={{ objectFit: "cover" }} sizes="(max-width: 640px) 100vw, 33vw" />
+                    <Image src={cs.heroImage} overrideSrc={cs.heroImage} alt={`${cs.brandName} ${ui.caseAlt}`} fill className="sda-cs-card-img" style={{ objectFit: "cover" }} sizes="(max-width: 640px) 100vw, 33vw" />
                   )}
                   <div style={{ position: "absolute", top: "12px", left: "12px", background: "rgba(255,255,255,0.97)", borderRadius: "9999px", padding: "5px 14px", display: "flex", alignItems: "center", gap: "8px" }}>
                     <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#000", display: "inline-block", flexShrink: 0 }} />
                     <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: "12px", color: "#000", whiteSpace: "nowrap" }}>{cs.heroSubMetric}</span>
                     <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: "13px", fontWeight: 700, color: "#000", whiteSpace: "nowrap" }}>{cs.heroMetric}</span>
                   </div>
-                  <div style={{ position: "absolute", top: "12px", right: "12px", background: "rgba(0,0,0,0.72)", borderRadius: "9999px", padding: "4px 12px" }}>
-                    <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: "11px", fontWeight: 500, color: "#fff", whiteSpace: "nowrap" }}>{cs.industry}</span>
+                  <div className="svc-cs-ind" style={{ position: "absolute", top: "12px", right: "12px", background: "rgba(0,0,0,0.72)", borderRadius: "9999px", padding: "4px 12px" }}>
+                    <span style={{ fontFamily: "'Poppins', sans-serif", fontSize: "11px", fontWeight: 500, color: "#fff", whiteSpace: "nowrap" }}>{item.industryLabel ?? cs.industry}</span>
                   </div>
                 </div>
                 <div style={{ padding: "20px 20px 24px", display: "flex", flexDirection: "column", flexGrow: 1, gap: "12px" }}>
@@ -403,7 +462,7 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
               </div>
             ))}
             <div className="svc-cmp-card svc-cmp-card--us">
-              <span className="sda-compare-pill" style={{ display: "inline-block", background: "rgba(61,199,122,0.15)", color: "#3DC77A", fontFamily: "Poppins, sans-serif", fontSize: 16, fontWeight: 600, borderRadius: 999, padding: "6px 16px", marginBottom: 18, border: "1px solid rgba(61,199,122,0.3)" }}>✓ {page.compare.us.name}</span>
+              <span className="sda-compare-pill" style={{ display: "inline-block", background: "rgba(61,199,122,0.15)", color: "#3DC77A", fontFamily: "Poppins, sans-serif", fontSize: 16, fontWeight: 600, borderRadius: 999, padding: "6px 16px", marginBottom: 18, border: "1px solid rgba(61,199,122,0.3)" }}>âœ“ {page.compare.us.name}</span>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 12 }}>
                 {page.compare.us.points.map((pt) => (
                   <li key={pt} style={{ display: "flex", alignItems: "flex-start", gap: 10, fontFamily: "Poppins, sans-serif", fontSize: 15, color: "#ffffff", lineHeight: 1.5 }}>
@@ -413,9 +472,29 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
               </ul>
             </div>
           </div>
-          <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}><PillCta /></div>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 32 }}><PillCta label={ui.cta} /></div>
         </div>
       </section>
+
+      {/* 8b. Questions to ask any agency (WHITE), optional, from the email hub. */}
+      {page.questions && (
+        <section className="svc-qs" style={{ background: C_WHITE, padding: "60px 20px" }} aria-label={page.questions.heading}>
+          <div className="mx-auto" style={{ maxWidth: "1320px" }}>
+            <p className="svc-sec-label">{page.questions.label}</p>
+            <h2 className="si-feat-heading">{page.questions.heading}</h2>
+            <p className="si-feat-desc">{rich(page.questions.intro)}</p>
+            <div className="svc-qs-grid">
+              {page.questions.items.map((row, i) => (
+                <div key={row.q} className="svc-qs-card">
+                  <span className="svc-qs-num">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{row.q}</h3>
+                  <p>{rich(row.a)}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 9. Industries (CREAM) */}
       <section className="sda-industries" style={{ background: C_CREAM, padding: "60px 20px" }} aria-label={page.industries.heading}>
@@ -450,7 +529,7 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
             ))}
           </div>
           <p className="sda-why-closing">{why.closing}</p>
-          <div style={{ display: "flex", justifyContent: "center" }}><PillCta /></div>
+          <div style={{ display: "flex", justifyContent: "center" }}><PillCta label={ui.cta} /></div>
         </div>
       </section>
 
@@ -466,7 +545,7 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
       <section id="book-a-call" style={{ background: C_CREAM, padding: "60px 20px 64px", scrollMarginTop: "90px" }} aria-label={page.book.heading}>
         <div className="mx-auto sda-book-grid" style={{ maxWidth: "1220px" }}>
           <div>
-            <p className="sda-book-label">30-minute call</p>
+            <p className="sda-book-label">{ui.bookLabel}</p>
             <h2 className="sda-book-h2" style={{ color: C_DARK }}>{page.book.heading}</h2>
             <p className="sda-book-sub" style={{ color: "rgba(0,0,0,0.72)", maxWidth: 500 }}>{page.book.sub}</p>
             <div className="sda-book-wyg">
@@ -474,10 +553,10 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
             </div>
             <div className="sda-book-who">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden><circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.6" /><path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-              <p>You talk to Shopify developers who have shipped 150+ stores, not a sales rep.</p>
+              <p>{ui.who}</p>
             </div>
             <div className="sda-book-chips">
-              {["Free", "No obligation", "Fixed quote in 48 hours"].map((chip) => (
+              {ui.chips.map((chip) => (
                 <span key={chip} className="sda-book-chip">
                   <svg width="13" height="11" viewBox="0 0 18 14" fill="none" aria-hidden><path d="M1 7l5 5L17 1" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   {chip}
@@ -491,6 +570,9 @@ export default function ServicePageTemplate({ page }: { page: ServiceGeoPage }) 
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(page.faqs)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbListJsonLd(trail, page.path)) }} />
+      {page.dateModified && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: page.metaTitle, description: page.metaDescription, dateModified: page.dateModified, inLanguage: "en-US" }) }} />
+      )}
       <ServiceSchema url={url} name={page.shortTitle} serviceType={page.serviceType} description={page.metaDescription} areaServed={page.geo.areaServed} areaServedType={page.geo.type === "state" ? "State" : "AdministrativeArea"} />
 
       <HubCityLinks heading={`${hubPathToLabel(page.hub)} for Brands in Other Markets`} pages={siblings} />
@@ -552,14 +634,29 @@ const CSS = `
 .si-feat-icon { display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; background:rgba(61,199,122,0.1); border-radius:12px; color:#2A9555; }
 .si-feat-name { font-family:'Poppins',sans-serif; font-size:18px; font-weight:700; color:#000; margin:0; line-height:1.3; }
 .si-feat-desc-text { font-family:'Poppins',sans-serif; font-size:14px; color:#334155; line-height:1.7; margin:0; flex-grow:1; }
-.si-feat-roi { font-family:'Poppins',sans-serif; font-size:13px; color:#2A9555; line-height:1.5; background:rgba(61,199,122,0.08); border-radius:8px; padding:10px 14px; border-left:3px solid #3DC77A; margin-top:auto; }
+.si-feat-roi { font-family:'Poppins',sans-serif; font-size:13px; color:#1E7A43; line-height:1.5; background:rgba(61,199,122,0.08); border-radius:8px; padding:10px 14px; border-left:3px solid #3DC77A; margin-top:auto; }
 .si-feat-roi-label { font-weight:700; }
 
 .svc-summary { background:${C_CREAM}; padding:40px 20px; }
 .svc-summary-card { max-width:1040px; background:#fff; border:1px solid rgba(0,0,0,0.07); border-left:4px solid #3DC77A; border-radius:16px; padding:26px 32px; box-shadow:0 8px 30px rgba(0,0,0,0.05); }
-.svc-summary-label { font-family:'Poppins',sans-serif; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#2A9555; margin:0 0 8px; }
+@media (max-width:520px){ .svc-cs-ind { display:none; } }
+.svc-summary-label { font-family:'Poppins',sans-serif; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#1E7A43; margin:0 0 8px; }
 .svc-summary-text { font-family:'Poppins',sans-serif; font-size:17px; line-height:29px; color:#1f2937; margin:0; }
 @media (max-width:640px){ .svc-summary { padding:28px 16px; } .svc-summary-card { padding:20px 20px; } .svc-summary-text { font-size:15.5px; line-height:26px; } }
+
+.svc-sec-label { font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#1E7A43; text-align:center; margin:0 0 12px; }
+.svc-life-grid { list-style:none; padding:0; margin:8px 0 0; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.svc-life-item { background:#fff; border:1px solid rgba(0,0,0,0.08); border-radius:16px; padding:24px; }
+.svc-life-num { font-family:'Poppins',sans-serif; font-size:28px; font-weight:800; background:var(--brand-gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.svc-life-item h3 { font-family:'Poppins',sans-serif; font-size:18px; font-weight:700; color:#000; margin:8px 0 0; line-height:1.3; }
+.svc-life-item p { font-family:'Poppins',sans-serif; font-size:15px; color:#334155; line-height:1.65; margin:8px 0 0; }
+.svc-qs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:8px; }
+.svc-qs-card { background:${C_CREAM}; border-radius:16px; padding:24px; }
+.svc-qs-num { font-family:'Poppins',sans-serif; font-size:13px; font-weight:700; color:#1E7A43; }
+.svc-qs-card h3 { font-family:'Poppins',sans-serif; font-size:17px; font-weight:700; color:#000; margin:8px 0 0; line-height:1.35; }
+.svc-qs-card p { font-family:'Poppins',sans-serif; font-size:15px; color:#334155; line-height:1.65; margin:8px 0 0; }
+@media (max-width:1024px){ .svc-life-grid, .svc-qs-grid { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:640px){ .svc-life-grid, .svc-qs-grid { grid-template-columns:1fr; } .svc-life, .svc-qs { padding:40px 16px !important; } }
 
 .svc-local-label { font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#61ce70; text-align:center; margin:0 0 12px; }
 .svc-local-h2 { font-family:'Poppins',sans-serif; font-size:42px; font-weight:700; line-height:1.2; color:#fff; text-align:center; margin:0 auto 16px; max-width:1000px; }
@@ -613,7 +710,7 @@ const CSS = `
 @media (min-width:1024px){ .sda-faq__inner { padding:72px 20px; } .sda-faq__title { font-size:44px; margin-bottom:40px; } .sda-faq__q { font-size:17px; } .sda-faq__a-text { font-size:16px; } }
 
 .sda-book-grid { display:grid; grid-template-columns:0.9fr 1.1fr; gap:44px; align-items:start; }
-.sda-book-label { font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#2A9555; margin:0 0 12px; }
+.sda-book-label { font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#1E7A43; margin:0 0 12px; }
 .sda-book-h2 { font-family:'Poppins',sans-serif; font-size:clamp(26px,3.2vw,38px); font-weight:700; line-height:1.2; margin:0; }
 .sda-book-sub { font-family:'Poppins',sans-serif; font-size:16px; line-height:26px; margin:12px 0 0; }
 .sda-book-wyg { display:flex; flex-direction:column; gap:13px; margin:22px 0 0; }

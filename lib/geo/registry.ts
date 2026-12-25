@@ -13,6 +13,8 @@ import { SERVICE_CATEGORIES } from "@/lib/services";
 import { GeoProgrammePageSchema, NEEDS_INPUT, ServiceGeoPageSchema, hasNeedsInput, proseStrings, serviceH1, serviceProseStrings, wordCount, type GeoPage, type GeoProgrammePage, type HubPage, type ServiceGeoPage } from "./types";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { APP_CASE_STUDIES } from "@/lib/shopify-app-studies";
+import { KLAVIYO_CASE_STUDIES } from "@/lib/klaviyo-studies";
+import { EMAIL_LOS_ANGELES } from "./pages/ecommerce-email-marketing-agency-los-angeles";
 import { SHOPIFY_DEV_CHARLOTTE } from "./pages/shopify-development-agency-charlotte";
 import { SHOPIFY_DEV_CHICAGO } from "./pages/shopify-development-agency-chicago";
 import { SHOPIFY_DEV_DALLAS } from "./pages/shopify-development-agency-dallas";
@@ -97,7 +99,7 @@ export const GEO_PAGES: GeoProgrammePage[] = [ECOMMERCE_AGENCY, ECOMMERCE_SEO_AG
 /** Service-format location pages (geo v5, owner-approved 2026-11-08). Live
  *  the moment they reach main, exactly like GEO_PAGES. Kept in their own list
  *  because they have their own schema; every guardrail reads both lists. */
-export const SERVICE_GEO_PAGES: ServiceGeoPage[] = [SHOPIFY_DEV_CHARLOTTE, SHOPIFY_DEV_CHICAGO, SHOPIFY_DEV_DALLAS, SHOPIFY_DEV_COLUMBUS, SHOPIFY_DEV_MIAMI, SHOPIFY_DEV_HOUSTON, SHOPIFY_DEV_ATLANTA, SHOPIFY_DEV_MILWAUKEE, SHOPIFY_DEV_COLORADO, SHOPIFY_DEV_NORTH_CAROLINA, SHOPIFY_DEV_RALEIGH, SHOPIFY_DEV_VERMONT, SHOPIFY_DEV_PORTLAND, SHOPIFY_DEV_SEATTLE, SHOPIFY_DEV_DENVER, SHOPIFY_DEV_ALABAMA, SHOPIFY_APP_CHARLOTTE, SHOPIFY_APP_VERMONT, SHOPIFY_DEV_TEXAS, SHOPIFY_DEV_SAN_ANTONIO, SHOPIFY_DEV_SACRAMENTO, SHOPIFY_DEV_KANSAS, SHOPIFY_DEV_MARYLAND, SHOPIFY_DEV_ARKANSAS, SHOPIFY_DEV_BOISE, SHOPIFY_DEV_OKLAHOMA, SHOPIFY_DEV_ORLANDO, SHOPIFY_DEV_TULSA, SHOPIFY_DEV_UTAH, SHOPIFY_DEV_OHIO, SHOPIFY_DEV_KANSAS_CITY, SHOPIFY_DEV_CLEVELAND, SHOPIFY_DEV_OMAHA];
+export const SERVICE_GEO_PAGES: ServiceGeoPage[] = [SHOPIFY_DEV_CHARLOTTE, SHOPIFY_DEV_CHICAGO, SHOPIFY_DEV_DALLAS, SHOPIFY_DEV_COLUMBUS, SHOPIFY_DEV_MIAMI, SHOPIFY_DEV_HOUSTON, SHOPIFY_DEV_ATLANTA, SHOPIFY_DEV_MILWAUKEE, SHOPIFY_DEV_COLORADO, SHOPIFY_DEV_NORTH_CAROLINA, SHOPIFY_DEV_RALEIGH, SHOPIFY_DEV_VERMONT, SHOPIFY_DEV_PORTLAND, SHOPIFY_DEV_SEATTLE, SHOPIFY_DEV_DENVER, SHOPIFY_DEV_ALABAMA, SHOPIFY_APP_CHARLOTTE, SHOPIFY_APP_VERMONT, SHOPIFY_DEV_TEXAS, SHOPIFY_DEV_SAN_ANTONIO, SHOPIFY_DEV_SACRAMENTO, SHOPIFY_DEV_KANSAS, SHOPIFY_DEV_MARYLAND, SHOPIFY_DEV_ARKANSAS, SHOPIFY_DEV_BOISE, SHOPIFY_DEV_OKLAHOMA, SHOPIFY_DEV_ORLANDO, SHOPIFY_DEV_TULSA, SHOPIFY_DEV_UTAH, SHOPIFY_DEV_OHIO, SHOPIFY_DEV_KANSAS_CITY, SHOPIFY_DEV_CLEVELAND, SHOPIFY_DEV_OMAHA, EMAIL_LOS_ANGELES];
 
 /** Anything a hub links down to or the footer lists. */
 export type LocationPage = GeoPage | ServiceGeoPage;
@@ -169,6 +171,7 @@ const FOOTER_HUB_LABELS: Record<string, string> = {
   "/services/shopify-seo-agency": "Shopify SEO",
   "/services/shopify-theme-development": "Theme Development",
   "/services/shopify-app-development": "App Development",
+  "/services/ecommerce-email-marketing-agency": "Email Marketing",
 };
 
 export type LocalizedGroup = {
@@ -332,8 +335,8 @@ export function validateServicePage(page: ServiceGeoPage, today: Date = new Date
   }
 
   // Case studies must resolve to a published study.
-  const known = new Set([...CASE_STUDIES, ...APP_CASE_STUDIES].map((c) => c.slug));
-  for (const c of page.caseStudies.items) if (!known.has(c.slug)) err(`case study "${c.slug}" is not in lib/case-studies.ts`);
+  const known = new Set([...CASE_STUDIES, ...APP_CASE_STUDIES, ...KLAVIYO_CASE_STUDIES].map((c) => c.slug));
+  for (const c of page.caseStudies.items) if (!known.has(c.slug)) err(`case study "${c.slug}" is not a published case study`);
 
   const unique = page.faqs.filter((f) => f.unique).length;
   if (unique < 3) err(`only ${unique} FAQ(s) marked unique; minimum 3`);
@@ -398,11 +401,18 @@ function keywordIssues(page: ServiceGeoPage, prose: string[], words: number): { 
     page.process.heading, page.compare.heading, page.industries.heading, page.faqHeading,
     ...page.pains.items.map((i) => i.name), ...page.services.items.flatMap((i) => (i.heading ? [i.title, i.heading] : [i.title])),
     ...page.local.items.map((i) => i.name), ...page.process.steps.map((s) => s.title), ...page.faqs.map((f) => f.question),
+    ...(page.lifecycle ? [page.lifecycle.heading, ...page.lifecycle.items.map((i) => i.name)] : []),
+    ...(page.questions ? [page.questions.heading, ...page.questions.items.map((i) => i.q)] : []),
   ];
   const first100 = page.hero.intro.replace(/\[link:[^\]|]+\|([^\]]+)\]/g, "$1").split(/\s+/).slice(0, 100).join(" ");
   const book = [page.book.heading, page.book.sub, ...page.book.bullets].join(" ");
 
-  if (!has(page.metaTitle, kw)) out.push({ level: "error", message: `primary "${kw}" missing from the title` });
+  // Title may read "[service] for [place] ..." (owner, 2026-12-25: email city
+  // titles follow the v5.1 pattern "Ecommerce Email Marketing Agency for Los
+  // Angeles Shopify Brands"). Only the title gets this allowance.
+  const placeName = page.geo.name.toLowerCase();
+  const kwFor = kw.toLowerCase().endsWith(placeName) ? kw.toLowerCase().slice(0, -placeName.length) + "for " + placeName : kw;
+  if (!has(page.metaTitle, kw) && !has(page.metaTitle, kwFor)) out.push({ level: "error", message: `primary "${kw}" missing from the title` });
   if (!has(page.metaDescription, kw)) out.push({ level: "error", message: `primary "${kw}" missing from the meta description` });
   if (!has(serviceH1(page), kw)) out.push({ level: "error", message: `primary "${kw}" missing from the H1` });
   if (!has(first100, kw)) out.push({ level: "error", message: `primary "${kw}" missing from the first 100 words of the hero copy` });

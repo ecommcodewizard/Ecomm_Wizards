@@ -7,6 +7,8 @@ import KvCalEmbed from "../klaviyo-agency/KvCalEmbed";
 import ServiceSchema from "@/components/seo/ServiceSchema";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import RelatedServices from "@/components/sections/RelatedServices";
+import HubCityLinks from "@/components/sections/geo/HubCityLinks";
+import { geoForHub } from "@/lib/geo/registry";
 import { KLAVIYO_CASE_STUDIES } from "@/lib/klaviyo-studies";
 import { og } from "@/lib/og";
 
@@ -28,6 +30,8 @@ import { og } from "@/lib/og";
 // everything, SMS is an add-on, case-study figures exactly as published.
 
 const PATH = "/services/ecommerce-email-marketing-agency";
+// v5.1 S3 city pages (2026-12-25): the hub links down to every one.
+const GEO_CHILDREN = geoForHub(PATH);
 const CANONICAL_URL = `https://ecommwizards.com${PATH}`;
 const TITLE = "Ecommerce Email Marketing Agency for Shopify Brands";
 const META_DESCRIPTION =
@@ -641,6 +645,8 @@ export default function Page() {
           .kv-faq__a-text { font-size: 14px !important; }
         }
       `}} />
+
+      <HubCityLinks heading="Email Marketing for Shopify Brands in the Markets We Know" pages={GEO_CHILDREN} />
 
       <RelatedServices current={PATH} />
     </>
