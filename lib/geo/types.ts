@@ -777,6 +777,26 @@ export const ServiceGeoPageSchema = z.object({
     intro: z.string().min(1),
     items: z.array(ServiceRowSchema).min(4).max(10),
   }),
+  // 4b. Optional hub sections a page can borrow (owner, 2026-12-25: "add some
+  //     of the email hub sections, whatever that page needs"). Lifecycle =
+  //     numbered stage cards after the services; questions = "ask any agency"
+  //     cards with our written answers, after the compare.
+  lifecycle: z
+    .object({
+      label: z.string().min(1),
+      heading: z.string().min(1),
+      intro: z.string().min(1),
+      items: z.array(z.object({ name: z.string().min(1), desc: z.string().min(1) })).min(3).max(6),
+    })
+    .optional(),
+  questions: z
+    .object({
+      label: z.string().min(1),
+      heading: z.string().min(1),
+      intro: z.string().min(1),
+      items: z.array(z.object({ q: z.string().min(1), a: z.string().min(1) })).min(3).max(6),
+    })
+    .optional(),
   // 5. Location section: what this place means for the store
   local: z.object({
     label: z.string().min(1),
@@ -796,6 +816,8 @@ export const ServiceGeoPageSchema = z.object({
           tags: z.array(z.string().min(1)).min(2).max(4),
           description: z.string().min(1),
           video: z.string().startsWith("/").optional(),
+          // Shorter industry chip for cards where the study's own label collides with the metric pill.
+          industryLabel: z.string().min(1).max(24).optional(),
         }),
       )
       .min(3)
@@ -839,6 +861,9 @@ export const ServiceGeoPageSchema = z.object({
   sources: z.array(SourceSchema),
   wordCountTarget: z.tuple([z.number().int().positive(), z.number().int().positive()]),
   reviewedPhrases: z.array(z.string()).optional(),
+  /** Last content change. When set, the template emits WebPage JSON-LD with
+   *  dateModified (location page method, step 8; added 2026-12-25). */
+  dateModified: isoDate.optional(),
 });
 export type ServiceGeoPage = z.infer<typeof ServiceGeoPageSchema>;
 
@@ -865,6 +890,10 @@ export function serviceProseStrings(page: ServiceGeoPage): string[] {
     out.push(s.title, ...(s.heading ? [s.heading] : []), s.body, ...(s.covers ?? []));
     if (s.cta) out.push(s.cta.label);
   }
+  if (page.lifecycle) {
+    out.push(page.lifecycle.label, page.lifecycle.heading, page.lifecycle.intro);
+    for (const i of page.lifecycle.items) out.push(i.name, i.desc);
+  }
   out.push(page.local.label, page.local.heading, page.local.intro);
   for (const l of page.local.items) out.push(l.name, l.desc);
   out.push(page.caseStudies.heading, page.caseStudies.intro);
@@ -874,6 +903,10 @@ export function serviceProseStrings(page: ServiceGeoPage): string[] {
   out.push(page.compare.heading, page.compare.intro);
   for (const o of page.compare.options) out.push(o.name, o.goodFor, o.watchFor);
   out.push(page.compare.us.name, ...page.compare.us.points);
+  if (page.questions) {
+    out.push(page.questions.label, page.questions.heading, page.questions.intro);
+    for (const q of page.questions.items) out.push(q.q, q.a);
+  }
   out.push(page.industries.heading, page.industries.intro);
   for (const i of page.industries.items) out.push(i.name, i.desc);
   if (page.industries.footnote) out.push(page.industries.footnote);
